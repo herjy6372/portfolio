@@ -1955,7 +1955,21 @@ test/safe_link_test.dart                # [신규] 링크 검사 테스트 3개
 <h3>💾 6) 앱 소개에 파일로 백업 추가 (2026.11.28)</h3>
 <ul>
 <li>성경&amp;찬양 v1.6.0의 새 기능에 맞춰 신청 페이지 기능 목록에 <strong>"파일로 백업 — 로그인 없이 내 악보까지 기기에 저장"</strong> 항목 추가, 파일로 백업 화면 스크린샷을 비교 보기 화면 옆에 나란히 배치 (휴대폰 화면에서도 한 줄에 두 장)</li>
-</ul></template>
+</ul>
+<h3>⬆️ 7) Firebase 웹 SDK 업데이트 (2026.11.29)</h3>
+<ul>
+<li>사이트가 불러오는 Firebase 웹 SDK가 2024년 5월 버전(10.12.2)으로 메이저 세 단계 뒤처져 있어 <strong>13.4.0</strong>으로 올림 (8개 파일 16곳의 CDN 주소)</li>
+<li>올리기 전에 사이트가 쓰는 함수 26개가 새 버전에서 모두 내보내지는지 확인하고, 로컬에서 실제 Firebase에 연결해 설정 읽기·비로그인 번호 확인 거부·로그인 서버 응답과 각 페이지 콘솔 오류 없음을 확인</li>
+</ul>
+<h3>⚡ 8) 최적화·보안·오류 점검 (2026.11.29)</h3>
+<ul>
+<li><strong>앨범 썸네일</strong>: 목록의 사진 2,036장이 180~260px 칸에 보이면서도 약 1,600px 원본을 통째로 받고 있었음 → 원본과 같은 경로로 <code>images/thumbs/</code>에 긴 변 480px WebP 썸네일을 만들어 목록에 사용(EXIF 회전 반영), 크게 보기·다운로드는 원본 유지 — 앨범 사진 데이터 <strong>321MB → 43MB (87% 감소)</strong></li>
+<li><strong>페이지 이미지 재압축</strong>: 매우 높은 품질(약 q85~92)로 저장된 메인 그림·배너·층별·목회자 사진 14장을 품질 82 프로그레시브 JPEG로 → 3.4MB → 2.0MB (차이가 비교적 큰 1장은 원본 유지)</li>
+<li><strong>외부 라이브러리 무결성</strong>: CDN에서 불러오는 JSZip에 <code>integrity</code>(sha384)·<code>crossorigin</code> 추가 — jsdelivr·unpkg 두 곳에서 같은 해시인지 확인</li>
+<li><strong>관리자 페이지 이스케이프</strong>: 사용자 입력을 HTML에 넣는 <code>esc()</code>가 따옴표와 문자열이 아닌 값도 처리하도록 보완</li>
+<li><strong>오류 점검</strong>: 모든 페이지의 로컬 이미지·스크립트·링크 경로 누락 0건, 새 창 링크 <code>noopener</code> 확인, 메인·소개·연혁·앨범·신청 페이지 콘솔 오류 없음</li>
+</ul>
+</template>
 <template id="mdSrc4"><h1>🍳 나의 레시피 (My Recipe) — TheMealDB 기반 레시피 검색 앱</h1>
 <blockquote>
 <p><strong>개발 기간:</strong> 2026.08 ~ 진행중 (개인 프로젝트, 1인 개발)
