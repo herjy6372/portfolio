@@ -1109,7 +1109,7 @@ Platform
 <table>
 <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>상태</th><th>자세히</th></tr></thead>
 <tbody>
-<tr><td>1.6.3 (예정)</td><td>2026.11.29</td><td>Firebase 라이브러리 메이저 업데이트, 로그인 취소 시 오류 문구 숨김</td><td>출시 준비 중</td><td>16번</td></tr>
+<tr><td>1.6.3 (예정)</td><td>2026.11.29</td><td>Firebase 라이브러리 메이저 업데이트, 로그인 취소 시 오류 문구 숨김, 용량 304MB로 축소·악보 메모리 절감, 보안 강화, 악보 넘기기 오류 수정</td><td>출시 준비 중</td><td>16·17번</td></tr>
 <tr><td>1.6.2 (빌드 17)</td><td>2026.11.28</td><td>서버 백업이 1MB 한도를 넘으면 미리 알리고 '파일로 백업'으로 안내</td><td>출시</td><td>15번</td></tr>
 <tr><td>1.6.1 (빌드 16)</td><td>2026.11.28</td><td>앱 재설치·기기 이동으로 앱 폴더 경로가 바뀌어도 내 악보 파일을 다시 찾도록 수정</td><td>출시</td><td>14번</td></tr>
 <tr><td>1.6.0 (빌드 15)</td><td>2026.11.28</td><td>파일로 백업/복원 (로그인 없이 내 악보 파일까지 .zip 하나로 저장)</td><td>출시</td><td>12번</td></tr>
@@ -1786,6 +1786,41 @@ android/settings.gradle.kts                 # [변경] Kotlin 플러그인 2.3.2
 android/app/build.gradle.kts                # [변경] kotlin.compilerOptions로 jvmTarget 지정
 ios/.../swiftpm/Package.resolved            # [변경] firebase-ios-sdk 13, GoogleSignIn 10
 lib/screens/settings_screen.dart            # [변경] 로그인 취소 시 안내 숨김
+</code></pre>
+</details>
+<details class="md-fold"><summary>⚡ 17. 앱 최적화·보안 강화·오류 점검 (다음 버전 1.6.3 예정) <span>펼쳐 보기</span></summary>
+<h3>📦 1) 용량 줄이기 — 출시 AAB 328.5MB → 304.0MB</h3>
+<ul>
+<li>앱 용량의 대부분(277MB)이 찬송가 악보 PDF 645개였고, 각 PDF는 <strong>컬러 JPEG 한 장</strong>짜리였음 → 채도가 높은 픽셀을 분석해 보니 실제 색이 아니라 <strong>JPEG 색 번짐</strong>뿐이라 흑백으로 바꿔도 보이는 차이가 없음을 확인</li>
+<li>원본 JPEG의 <strong>밝기 양자화 표를 그대로 써서</strong> 흑백으로 다시 인코딩(재압축 손실 최소, 최저 PSNR 44.6dB) 후 같은 페이지 크기의 PDF로 다시 생성 → 289MB → 255MB (−11.6%), 렌더링 확인</li>
+<li>코드에서 쓰지 않는 앱 아이콘 이미지 2개를 앱 자산에서 제외</li>
+</ul>
+<h3>🧠 2) 악보 보기 메모리 — 약 56% 절감</h3>
+<ul>
+<li>악보를 페이지 크기의 <strong>3배</strong>로 그리고 있었는데, 원본 그림 해상도는 페이지의 약 <strong>1.4배</strong>라 늘린 만큼 메모리만 낭비(가장 긴 354장은 한 장에 약 65MB)</li>
+<li>기본 찬송가는 <strong>2배</strong>로 그리도록 바꿈 (픽셀 수 4/9), 직접 올린 PDF는 벡터일 수 있어 3배 유지</li>
+</ul>
+<h3>🔐 3) 보안 강화</h3>
+<ul>
+<li><strong>Firestore 규칙</strong>: <code>users/{uid}</code>에 앱이 실제로 쓰는 8개 필드만, 문자열·서버 시각 형식으로만 저장되도록 제한(<code>keys().hasOnly</code>, 타입 검사, <code>updatedAt == request.time</code>) — 예전 버전 저장 형식까지 에뮬레이터 12가지 경우 통과 후 게시, 비로그인 접근 403 확인</li>
+<li><strong>외부 링크</strong>: 링크 열기를 <code>safe_link</code> 하나로 모아 <strong>https + 허용 도메인</strong>(YouTube, Play 스토어, 개인정보처리방침)만 열고, 열지 못해도 예외 없이 처리 — 앱에 든 YouTube 링크 645개가 모두 통과하는지 테스트</li>
+<li><strong>코드 난독화</strong>: 출시 빌드에 <code>--obfuscate --split-debug-info</code> 적용 방법을 정리하고 기호 파일은 버전별로 저장소 밖에 보관</li>
+</ul>
+<h3>🐞 4) 오류 점검</h3>
+<ul>
+<li>추가 린트 규칙(<code>unawaited_futures</code>, <code>avoid_dynamic_calls</code> 등)으로 위험한 패턴을 찾아 점검</li>
+<li>악보를 불러오는 중에 다음 곡으로 넘기거나 화면을 닫으면 <strong>이전 결과가 새 곡을 덮거나 닫힌 화면에 setState</strong> 하던 문제 → 불러오기 세대 번호로 오래된 결과를 버림</li>
+<li>PDF 페이지·문서를 예외가 나도 닫도록 <code>try/finally</code> 정리, 저장·이동 후 <code>mounted</code> 확인</li>
+<li>테스트 3개 추가(전체 34개 통과), 난독화 출시 빌드로 에뮬레이터에서 악보 열기·5번 빠르게 넘기기·354장 확인</li>
+</ul>
+<h3>🗂 5) 변경된 파일</h3>
+<pre><code>assets/hymns_pdf/*.pdf                  # [변경] 흑백 재인코딩 (저작권으로 저장소에는 없음)
+pubspec.yaml                            # [변경] 쓰지 않는 아이콘 자산 제외
+lib/screens/viewer_screen.dart          # [변경] 2배 렌더, 불러오기 경합·자원 정리
+lib/utils/safe_link.dart                # [신규] 허용된 https 링크만 열기
+lib/screens/home_screen.dart 외 2개     # [변경] 링크 열기를 safe_link로
+firestore.rules                         # [변경] 필드·형식 제한
+test/safe_link_test.dart                # [신규] 링크 검사 테스트 3개
 </code></pre>
 </details>
 <p><a href="https://github.com/herjy6372/churchpraise-app" target="_blank" rel="noopener noreferrer">GitHub 코드 보기 ↗</a></p>
