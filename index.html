@@ -1102,7 +1102,7 @@ Platform
 <p><strong>개발 기간:</strong> 2026.06 ~ 진행중 (개인 프로젝트, 1인 개발)<br />
 <strong>플랫폼:</strong> Android (Google Play Store 비공개 테스트) / iOS<br />
 <strong>패키지명:</strong> com.terablack.churchpraise<br />
-<strong>현재 버전:</strong> 1.6.3 (빌드 18)<br />
+<strong>현재 버전:</strong> 1.6.5 (빌드 20)<br />
 <strong>스토어 카테고리:</strong> 도서/참고자료 (2026.11 음악/오디오에서 변경)<br />
 <strong>테스터 모집:</strong> 김천침례교회 홈페이지 신청 페이지 (13번 참고)<br />
 <strong>저장소:</strong> <a href="https://github.com/herjy6372/churchpraise-app" target="_blank" rel="noopener noreferrer">github.com/herjy6372/churchpraise-app ↗</a></p>
@@ -1126,6 +1126,8 @@ Platform
 <table>
 <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>상태</th><th>자세히</th></tr></thead>
 <tbody>
+<tr><td>1.6.5 (빌드 20)</td><td>2026.12.02</td><td>크리스마스 앱 아이콘, 설정에 출처·제작 안내 추가</td><td>출시</td><td>19번</td></tr>
+<tr><td>1.6.4 (빌드 19)</td><td>2026.11.29</td><td>설정에 계정 삭제 기능 추가, Android 빌드 도구 업데이트</td><td>출시</td><td>18번</td></tr>
 <tr><td>1.6.3 (빌드 18)</td><td>2026.11.29</td><td>Firebase 라이브러리 메이저 업데이트, 로그인 취소 시 오류 문구 숨김, 용량 304MB로 축소·악보 메모리 절감, 보안 강화, 악보 넘기기 오류 수정, 성경 형광펜 수정</td><td>출시</td><td>16·17번</td></tr>
 <tr><td>1.6.2 (빌드 17)</td><td>2026.11.28</td><td>서버 백업이 1MB 한도를 넘으면 미리 알리고 '파일로 백업'으로 안내</td><td>출시</td><td>15번</td></tr>
 <tr><td>1.6.1 (빌드 16)</td><td>2026.11.28</td><td>앱 재설치·기기 이동으로 앱 폴더 경로가 바뀌어도 내 악보 파일을 다시 찾도록 수정</td><td>출시</td><td>14번</td></tr>
@@ -1269,7 +1271,7 @@ Platform
 <hr />
 <h2>🪵 4. 아키텍처 및 시스템 구조</h2>
 <blockquote>
-<p>아래는 첫 출시(v1.0) 당시 구조입니다. 최신 구조는 <strong>8-6) 저장소 구조 (v1.3.0 기준)</strong>와 <strong>9-5) 추가·변경된 파일 (v1.4.0)</strong>, <strong>10-4) 변경된 파일 (v1.5.0)</strong>, <strong>12-5) 변경된 파일 (v1.6.0)</strong>, <strong>14-3) 변경된 파일 (v1.6.1)</strong>, <strong>15-3) 변경된 파일 (v1.6.2)</strong>, <strong>16-4) 변경된 파일 (v1.6.3 Firebase)</strong>, <strong>17-6) 변경된 파일 (v1.6.3 최적화·보안·형광펜)</strong>을 참고하세요.</p>
+<p>아래는 첫 출시(v1.0) 당시 구조입니다. 최신 구조는 <strong>8-6) 저장소 구조 (v1.3.0 기준)</strong>와 <strong>9-5) 추가·변경된 파일 (v1.4.0)</strong>, <strong>10-4) 변경된 파일 (v1.5.0)</strong>, <strong>12-5) 변경된 파일 (v1.6.0)</strong>, <strong>14-3) 변경된 파일 (v1.6.1)</strong>, <strong>15-3) 변경된 파일 (v1.6.2)</strong>, <strong>16-4) 변경된 파일 (v1.6.3 Firebase)</strong>, <strong>17-6) 변경된 파일 (v1.6.3 최적화·보안·형광펜)</strong>, <strong>18-3) 변경된 파일 (v1.6.4)</strong>, <strong>19-3) 변경된 파일 (v1.6.5)</strong>을 참고하세요.</p>
 </blockquote>
 <pre><code>lib/ (v1.0 기준)
 ├── main.dart                  # 앱 진입점, Firebase 초기화
@@ -1853,6 +1855,76 @@ test/highlight_load_test.dart           # [신규] 형광펜 불러오기 테스
 <h3>🚀 출시 (2026.11.29)</h3>
 <ul>
 <li>1.6.2 게시 후 버전 <code>1.6.3+18</code>로 <strong>난독화한</strong> 릴리스 App Bundle(304.0MB)을 빌드해 <strong>비공개 테스트(Alpha) 트랙</strong>에 등록, 출시 노트 작성 후 <strong>Google 검토에 제출</strong> — 승인되어 테스터에게 <strong>출시 완료</strong> (Firebase 업데이트·최적화·보안·형광펜 수정을 함께 출시)</li>
+</ul>
+</details>
+<details class="md-fold"><summary>🗑 18. v1.6.4 업데이트 (빌드 19) — 앱 내 계정 삭제 <span>펼쳐 보기</span></summary>
+<h3>🐞 1) 문제</h3>
+<ul>
+<li>로그아웃해도 서버의 백업 문서(<code>users/{uid}</code>)와 Firebase 로그인 계정은 그대로 남고, 지우려면 개발자에게 이메일로 요청해야 했음</li>
+<li>Google Play·App Store는 계정을 만들 수 있는 앱에 <strong>앱 안에서 계정을 삭제하는 방법</strong>을 요구함</li>
+</ul>
+<h3>✅ 2) 해결</h3>
+<ul>
+<li><code>SyncService.deleteAccount()</code> 추가: Google로 <strong>다시 인증</strong>(<code>reauthenticateWithCredential</code>) → Firestore 백업 문서 삭제 → Firebase 계정 삭제 → Google 연결 해제<ul>
+<li>Firebase는 계정 삭제에 최근 로그인을 요구하므로 재인증을 먼저 하고, 재인증이 실패하면 아무것도 지우지 않음 (문서만 지워지고 계정이 남는 상태 방지)</li>
+</ul>
+</li>
+<li>설정 화면 로그인 카드에 빨간색 <strong>[계정 삭제]</strong> 버튼과 확인 대화상자 추가 (되돌릴 수 없음, 기기 데이터는 유지됨 안내)</li>
+<li>다른 Google 계정으로 재인증(<code>user-mismatch</code>), 로그인 창 닫기, 그 밖의 오류를 각각 안내</li>
+<li>Firestore 보안 규칙은 이미 본인 문서 삭제(<code>allow delete: if isOwner</code>)를 허용해 변경 없음</li>
+<li>개인정보처리방침(3·7·8항)에 앱 내 계정 삭제 방법 반영</li>
+<li>빌드 환경: Flutter를 3.50.1로 올리자 기존 Gradle 9.1.0·AGP 8.11.1·Kotlin 2.3.20으로는 릴리스 빌드가 실패해(최소 Gradle 9.3.1·AGP 9.1.1·Kotlin 2.4.10 요구, 버전 검사를 건너뛰어도 AGP 8과 호환되지 않음) Flutter 3.50.1 템플릿 기준인 <strong>Gradle 9.5.0·AGP 9.3.1·Kotlin 2.4.20</strong>으로 올림</li>
+</ul>
+<h3>🗂 3) 변경된 파일</h3>
+<pre><code>lib/services/sync_service.dart        # [변경] deleteAccount(): 재인증 후 백업 문서·계정 삭제
+lib/screens/settings_screen.dart      # [변경] [계정 삭제] 버튼과 확인 대화상자
+pubspec.yaml                          # [변경] 버전 1.6.4+19
+android/settings.gradle.kts           # [변경] AGP 9.3.1·Kotlin 2.4.20
+android/gradle/wrapper/gradle-wrapper.properties  # [변경] Gradle 9.5.0
+</code></pre>
+<h3>🚀 4) 출시 (2026.11.29)</h3>
+<ul>
+<li>버전 <code>1.6.4+19</code>로 <strong>난독화한</strong> 릴리스 App Bundle(303.3MB)을 빌드해 <strong>비공개 테스트(Alpha) 트랙</strong>에 등록, 출시 노트 작성 후 <strong>Google 검토에 제출</strong> — 승인되어 테스터에게 <strong>출시 완료</strong> (계정 삭제 기능만 출시)</li>
+</ul>
+</details>
+<details class="md-fold"><summary>🎄 19. v1.6.5 업데이트 (빌드 20) — 크리스마스 아이콘·출처 안내 <span>펼쳐 보기</span></summary>
+<h3>🎯 1) 목표</h3>
+<ul>
+<li>크리스마스 시즌에 맞춰 앱 아이콘을 꾸미되, 앱을 알아보는 <strong>성경책 모양은 그대로 유지</strong></li>
+<li>찬양 악보·음원·성경 본문의 출처를 앱 안에서 밝히기</li>
+</ul>
+<h3>✅ 2) 구현</h3>
+<ul>
+<li><strong>크리스마스 아이콘 (눈 덮인 성경)</strong>: 기존 아이콘 위에 장식만 덧그림 — 책 윗면에 쌓인 눈, 초록 책갈피를 빨간색으로, 잎 가지에 호랑가시나무 잎·열매, 주변에 하늘색 눈송이<ul>
+<li>시안 3가지(눈·리본 선물·베들레헴 별)를 만들어 비교한 뒤 '눈 덮인 성경' 선택</li>
+<li>책 테두리·책갈피·잎 위치를 픽셀 단위로 측정해 SVG로 장식을 그리고, Android 적응형 아이콘 전경(94.8% 크기)에 맞춰 같은 장식 위치를 변환</li>
+<li>Android 원형 마스크·작은 크기(48px)에서 눈 덮인 윗면과 빨간 책갈피가 보이는지 확인 후 <code>flutter_launcher_icons</code>로 Android·iOS 아이콘 생성</li>
+<li>원본 아이콘은 <code>docs/icons/original/</code>에 보관 (시즌 후 복사 → <code>dart run flutter_launcher_icons</code>로 복원), Play 스토어용 512px 아이콘도 함께 보관</li>
+</ul>
+</li>
+<li><strong>출처·제작 안내</strong>: 설정 → 앱 정보에 찬양 악보(PDF)·찬양 음원·성경/교독문 출처와 기타 기능 제작 안내 추가, 누르면 출처 페이지를 엶<ul>
+<li>외부 링크 허용 목록(<code>safe_link</code>)에 <code>bibletoppt.com</code> 추가, 출처 링크가 모두 허용되는지 확인하는 테스트 추가</li>
+</ul>
+</li>
+</ul>
+<h3>🗂 3) 변경된 파일</h3>
+<pre><code>assets/app_icon.png, assets/app_icon_fg.png       # [변경] 크리스마스 아이콘 원본
+android/app/src/main/res/(mipmap|drawable)-*/     # [변경] 생성된 Android 아이콘
+ios/Runner/Assets.xcassets/AppIcon.appiconset/    # [변경] 생성된 iOS 아이콘
+docs/icons/                                       # [신규] 원본 아이콘 보관, 스토어용 512px 아이콘
+lib/data/credits.dart                             # [신규] 출처·제작 안내 목록
+lib/screens/settings_screen.dart                  # [변경] 앱 정보에 출처 안내 표시
+lib/utils/safe_link.dart                          # [변경] bibletoppt.com 허용
+test/safe_link_test.dart                          # [변경] 출처 링크 허용 테스트
+pubspec.yaml                                      # [변경] 버전 1.6.5+20
+</code></pre>
+<h3>🚀 4) 출시 (2026.12.02)</h3>
+<ul>
+<li>버전 <code>1.6.5+20</code>으로 <strong>난독화한</strong> 릴리스 App Bundle(303.3MB)을 빌드 (테스트 38개 통과)해 <strong>비공개 테스트(Alpha) 트랙</strong>에 등록, 출시 노트 작성 후 <strong>Google 검토에 제출</strong> — 승인되어 테스터에게 <strong>출시 완료</strong> (크리스마스 아이콘·출처 안내)</li>
+<li><strong>Play 스토어 아이콘 교체</strong>: 앱 아이콘과 별도로 관리되는 스토어 등록정보 아이콘도 크리스마스 버전으로 교체 — 기본 스토어 등록정보(한국어 ko-KR)의 앱 아이콘을 <code>store_icon_512.png</code> → <code>store_icon_512_christmas.png</code>(512×512)로 바꿔 저장(AI 애셋 선언: 라벨 지정 안함)하고, 관리형 게시라 게시 개요에서 <strong>Google 검토에 제출</strong> — 승인되어 스토어에 <strong>게시 완료</strong><ul>
+<li>시즌 후에는 같은 화면에서 Play Console 애셋 목록에 남아 있는 <code>store_icon_512.png</code>로 되돌림</li>
+</ul>
+</li>
 </ul>
 </details>
 <p><a href="https://github.com/herjy6372/churchpraise-app" target="_blank" rel="noopener noreferrer">GitHub 코드 보기 ↗</a></p>
