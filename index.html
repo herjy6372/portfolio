@@ -329,7 +329,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
       <div class="pf-panel on">
         <div class="pf-panel-top">
           <div>
-            <div class="pf-type">Flutter App · v1.6.5</div>
+            <div class="pf-type">Flutter App · v1.6.6</div>
             <h3>나의 할 일</h3>
             <p class="desc">할 일·캘린더·통계를 중심으로 가계부·기분 기록·알람·메모(글 서식·손글씨 그림)·타이머·세계시각까지 하나로 관리하는 올인원 라이프 관리 앱. 10대부터 80대까지 쓰기 쉽도록 큰 글씨 모드, 대비를 높인 홈 메뉴, 삭제 되돌리기, 백업 파일을 갖췄고 Android·iOS 홈 화면 위젯 9종을 지원합니다.</p>
             <ul class="pf-highlights"><li>AdMob 하단 배너를 등급별로 노출 (프로·베타·관리자·학생 제외), UMP 광고 동의 → iOS 추적 허용(ATT) → SDK 초기화 순서 정리</li><li>메모에 글 서식(flutter_quill)과 펜·형광펜·지우개·글상자 그리기 판 추가, 화면 폭에 맞춰 2~6칸으로 바뀌는 메모 목록</li><li>R8·Dart 난독화로 Play의 DEX 최적화 경고를 해결하고 설치 크기 19.7MB → 12.8MB (v1.6.3 기준)</li><li>1분간 울리는 알람 화면 · 1·5·10·30분 다시 울림 (잠금 화면 위 표시, 네이티브 사운드)</li><li>홈 화면 위젯 9종 (Android RemoteViews · iOS WidgetKit, App Group 공유)</li><li>큰 글씨 모드 · 삭제 되돌리기 · JSON 백업 파일 · 홈 메뉴 켜고 끄기로 전 연령 사용성 개선</li></ul>
@@ -734,16 +734,14 @@ Platform
 <p><strong>개발 기간:</strong> 2026.04 ~ 진행중 (개인 프로젝트, 1인 개발)<br />
 <strong>플랫폼:</strong> Android (Google Play Store 비공개 테스트) / iOS<br />
 <strong>패키지명:</strong> com.terablack.mytodo<br />
-<strong>현재 버전:</strong> 1.6.5 (빌드 45) — 2026년 12월 2일 비공개 테스트 배포<br />
+<strong>현재 버전:</strong> 1.6.6 (빌드 46) — 2026년 12월 2일 비공개 테스트 검토 중<br />
 <strong>저장소:</strong> <a href="https://github.com/herjy6372/mytodo" target="_blank" rel="noopener noreferrer">github.com/herjy6372/mytodo ↗</a></p>
 </blockquote>
 <div class="md-recent">
-<h2>🆕 최근 업데이트 (v1.6.5)</h2>
+<h2>🆕 최근 업데이트 (v1.6.6)</h2>
 <ul>
-<li><strong>하단 배너 광고</strong> — 홈 화면과 할 일 목록 하단에 화면 너비에 맞춘 배너 광고. 프로·베타·관리자와 학생(만 14세 미만) 계정에는 광고를 보여주지 않음</li>
-<li><strong>광고 동의</strong> — 유럽 등 동의가 필요한 지역에는 광고 동의 팝업(UMP), iPhone에는 추적 허용 팝업(ATT)을 띄운 뒤 광고 시작. 설정에서 광고 개인정보 설정을 다시 고를 수 있음</li>
-<li><strong>iPhone 시작 멈춤 수정</strong> — 알림 권한을 거부하면 앱이 로딩 화면에서 멈추던 문제 수정</li>
-<li><strong>빌드 환경</strong> — Gradle 9.5.0 · Android Gradle Plugin 9.3.1 · Kotlin 2.4.20으로 업그레이드</li>
+<li><strong>크리스마스 아이콘</strong> — 기존 아이콘은 그대로 두고 산타 모자와 눈송이를 더한 시즌 아이콘으로 교체 (앱 아이콘·시작 화면·Play 스토어 아이콘)</li>
+<li><strong>배너 크기 조정</strong> — 화면 아래 광고를 320×50 표준 배너로 바꿔 화면을 덜 가리도록 함</li>
 </ul>
 <p>이전 버전의 변경 내역은 아래 6·7번 업데이트 내역에 정리되어 있습니다.</p>
 </div>
@@ -1021,7 +1019,7 @@ Platform
 </ul>
 <hr />
 </details>
-<details class="md-fold"><summary>🔧 7. 추가 업데이트 (v1.6.0 ~ v1.6.5) <span>펼쳐 보기</span></summary>
+<details class="md-fold"><summary>🔧 7. 추가 업데이트 (v1.6.0 ~ v1.6.6) <span>펼쳐 보기</span></summary>
 <h3>🧩 1) 메모 · 알람 · 홈 화면 위젯 (v1.6.0)</h3>
 <ul>
 <li>메모 기능과 알람(아침 깨우기·잘 때·일반) 추가</li>
@@ -1090,6 +1088,13 @@ Platform
 <li><strong>빌드 환경</strong> — Flutter 3.50 요구사항에 맞춰 Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.20으로 업그레이드 (<code>kotlinOptions</code> → <code>kotlin.compilerOptions</code>)</li>
 <li><strong>출시</strong> — 버전 <code>1.6.5+45</code>로 난독화한 릴리스 App Bundle을 빌드해 <strong>비공개 테스트(Alpha) 트랙</strong>에 등록, Play Console에 광고 포함 신고 후 <strong>Google 검토에 제출</strong> — 승인되어 테스터에게 <strong>출시 완료</strong></li>
 <li>작업 과정 글: <a href="https://herjy6372.github.io/blog/ko/posts/admob-consent/" target="_blank" rel="noopener noreferrer">Flutter 앱에 AdMob 배너와 광고 동의(UMP·ATT) 붙이기 ↗</a></li>
+</ul>
+<h3>🎄 10) 크리스마스 아이콘 · 표준 배너 (v1.6.6)</h3>
+<ul>
+<li><strong>시즌 아이콘</strong> — 기존 보라색 체크리스트 아이콘은 그대로 두고, 카드 모서리에 산타 모자와 배경 눈송이를 더한 크리스마스 버전으로 교체. Pillow 스크립트로 원본 위에 덧그려 <code>flutter_launcher_icons</code>·<code>flutter_native_splash</code>로 Android 적응형 아이콘·iOS 앱 아이콘·시작 화면을 다시 생성하고, Play 스토어 아이콘(512px)도 같은 그림으로 교체</li>
+<li><strong>생성 도구 부작용 정리</strong> — 아이콘 생성 도구가 iOS 위젯 확장의 배경색 설정과 <code>Info.plist</code> 들여쓰기를 바꾸는 것을 확인하고 되돌림</li>
+<li><strong>표준 배너</strong> — 화면 너비 맞춤 적응형 배너 대신 320×50 표준 배너(<code>AdSize.banner</code>)로 바꿔 화면을 덜 가리도록 함</li>
+<li><strong>출시</strong> — 버전 <code>1.6.6+46</code>으로 난독화한 App Bundle을 비공개 테스트(Alpha) 트랙에 올려 <strong>Google 검토에 제출</strong></li>
 </ul>
 </details></template>
 <template id="mdSrc2"><h1>📖 성경&amp;찬양 (구 교회찬양집) — 성경 · 새찬송가 &amp; CCM 악보 뷰어 앱</h1>
