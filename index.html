@@ -734,7 +734,7 @@ Platform
 <p><strong>개발 기간:</strong> 2026.04 ~ 진행중 (개인 프로젝트, 1인 개발)<br />
 <strong>플랫폼:</strong> Android (Google Play Store 비공개 테스트) / iOS<br />
 <strong>패키지명:</strong> com.terablack.mytodo<br />
-<strong>현재 버전:</strong> 1.6.5 (빌드 45) — 2026년 12월 2일 비공개 테스트 제출 (Google 검토 중)<br />
+<strong>현재 버전:</strong> 1.6.5 (빌드 45) — 2026년 12월 2일 비공개 테스트 배포<br />
 <strong>저장소:</strong> <a href="https://github.com/herjy6372/mytodo" target="_blank" rel="noopener noreferrer">github.com/herjy6372/mytodo ↗</a></p>
 </blockquote>
 <div class="md-recent">
@@ -1085,9 +1085,10 @@ Platform
 <li><strong>등급별 광고 노출</strong> — 기존 등급 구조(RBAC)를 그대로 써서 프로·베타·관리자는 광고 없음, 학생(만 14세 미만)은 아동 광고 정책 때문에 광고와 동의 팝업을 모두 생략. <code>AdService</code>(ChangeNotifier)가 로그인·등급 변경을 감지해 배너를 바로 붙이거나 치움</li>
 <li><strong>광고 동의 흐름</strong> — 첫 화면이 그려진 뒤 UMP 동의(필요 지역만) → iOS ATT → 광고 SDK 초기화 순서로 진행. 동의가 필요한 지역 사용자에게만 설정에 "광고 개인정보 설정" 표시</li>
 <li><strong>실제 광고 보호</strong> — release 빌드만 실제 광고 단위를 쓰고 debug 빌드는 Google 테스트 광고를 써서, 개발 중 자기 광고 노출·클릭으로 인한 AdMob 정책 위반을 방지</li>
+<li><strong>iOS 광고 단위</strong> — AdMob에 iOS 앱의 배너 광고 단위 2개(홈 하단·할 일 목록)를 만들어 <code>Info.plist</code> 앱 ID와 함께 실제 값으로 교체 (App Store 출시 후 노출)</li>
 <li><strong>iOS 시작 멈춤 수정</strong> — 알림 권한을 거부하면 알림 예약 재시도까지 실패해 <code>runApp</code> 전에 예외가 올라가 시작 화면에서 멈추던 문제를, 재시도 실패 시 해당 예약만 건너뛰도록 수정</li>
 <li><strong>빌드 환경</strong> — Flutter 3.50 요구사항에 맞춰 Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.20으로 업그레이드 (<code>kotlinOptions</code> → <code>kotlin.compilerOptions</code>)</li>
-<li><strong>출시</strong> — 버전 <code>1.6.5+45</code>로 난독화한 릴리스 App Bundle을 빌드해 <strong>비공개 테스트(Alpha) 트랙</strong>에 등록, Play Console에 광고 포함 신고 후 <strong>Google 검토에 제출</strong> (검토 중)</li>
+<li><strong>출시</strong> — 버전 <code>1.6.5+45</code>로 난독화한 릴리스 App Bundle을 빌드해 <strong>비공개 테스트(Alpha) 트랙</strong>에 등록, Play Console에 광고 포함 신고 후 <strong>Google 검토에 제출</strong> — 승인되어 테스터에게 <strong>출시 완료</strong></li>
 <li>작업 과정 글: <a href="https://herjy6372.github.io/blog/ko/posts/admob-consent/" target="_blank" rel="noopener noreferrer">Flutter 앱에 AdMob 배너와 광고 동의(UMP·ATT) 붙이기 ↗</a></li>
 </ul>
 </details></template>
