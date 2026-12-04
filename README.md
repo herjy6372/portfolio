@@ -1,6 +1,6 @@
 # 허진영 포트폴리오 (Vol.3)
 
-AI 도구(Claude, Gemini, ChatGPT Codex)를 활용해 기획부터 설계, 구현, 스토어 배포까지 1인으로 진행한 프로젝트를 모은 개인 포트폴리오입니다.
+AI 도구(Claude, Gemini, ChatGPT Codex)를 활용해 기획부터 설계, 구현, 스토어·웹 배포까지 1인으로 진행한 프로젝트를 모은 개인 포트폴리오입니다.
 
 - 사이트: https://herjy6372.github.io/portfolio/
 - 개발 블로그: https://herjy6372.github.io/blog/ (프로젝트별 문제 해결 기록, 한국어·영어)
@@ -17,6 +17,7 @@ AI 도구(Claude, Gemini, ChatGPT Codex)를 활용해 기획부터 설계, 구�
 | 두근두근 카드 뒤집기 | 웹 미니게임 | Vanilla JS, Firestore 실시간 순위 | [플레이](https://herjy6372.github.io/cardflipmatch/) · [코드](https://github.com/herjy6372/cardflipmatch) |
 | 루티니 | Flutter 앱 | Health Connect·HealthKit 연동(걸음 수·운동 거리·체중), 권한 팝업 없는 자동 동기화, 홈 화면 위젯, Hive, Firestore | [코드](https://github.com/herjy6372/routiny) · Google Play 비공개 테스트 |
 | 한국 랜덤여행 | Flutter 앱 | CustomPainter·GeoJSON 지도, Provider, Hive, Firebase Auth·Firestore | [코드](https://github.com/herjy6372/randomtravel) · Google Play 비공개 테스트 |
+| TeraBlack 스쿨 오피스 | 웹앱 · AI 에이전트 | TypeScript, React 19, Canvas 게임 엔진, Hono, Claude API(스트리밍·도구 사용), GitHub PR 연동, Neon Postgres, Google 로그인, Vitest·Playwright, Render | [체험](https://terablack-school-office.onrender.com) (구글 로그인 필요) · 코드 비공개 |
 
 ## 구조
 
