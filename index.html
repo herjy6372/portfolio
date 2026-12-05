@@ -454,7 +454,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <div class="pf-type">Web App · Claude API · AI 에이전트</div>
             <h3>TeraBlack 스쿨 오피스 <span>AI School Office</span></h3>
             <p class="desc">2D 픽셀 학교 캠퍼스를 걸어 다니며 AI 직원 21명(15개 부서)에게 말을 걸어 일을 맡기는 가상 오피스. 직원은 Claude API의 도구 호출로 업무 게시판을 정리하고 산출물을 저장하며, 개발 부서 직원은 GitHub 저장소를 읽고 PR(변경 제안)까지 올립니다. Claude Code와 함께 기획부터 Render 배포까지 진행했습니다.</p>
-            <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울 등 지도 19곳과 버스·기차 이동</li><li>구글 로그인·계정 등급(대표·프로·일반), Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>단위 테스트 327개 + Playwright 화면 테스트 75개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
+            <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>단위 테스트 387개 + Playwright 화면 테스트 83개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
             <div class="pf-stack"><span>TypeScript</span><span>React 19</span><span>Canvas</span><span>Zustand</span><span>Hono</span><span>Claude API</span><span>GitHub API</span><span>Neon Postgres</span><span>Vitest</span><span>Playwright</span><span>Render</span></div>
             <div class="pf-links">
               <a class="pf-btn" href="https://terablack-school-office.onrender.com" target="_blank" rel="noopener noreferrer">체험하기 ↗</a>
@@ -493,7 +493,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
 <tr><td><strong>서버</strong></td><td>Hono (Node), zod 입력 검증, SSE 스트리밍</td></tr>
 <tr><td><strong>AI</strong></td><td>Claude API (@anthropic-ai/sdk 스트리밍, 도구 사용 루프)</td></tr>
 <tr><td><strong>연동</strong></td><td>GitHub REST (Git Data API · Pull Requests), Google 로그인, Neon Postgres</td></tr>
-<tr><td><strong>테스트</strong></td><td>Vitest 327개, Playwright 75개 (PC · 모바일), 가짜 Claude · GitHub 서버</td></tr>
+<tr><td><strong>테스트</strong></td><td>Vitest 387개, Playwright 83개 (PC · 모바일), 가짜 Claude · GitHub 서버</td></tr>
 <tr><td><strong>배포</strong></td><td>Render (main에 push하면 자동 배포), GitHub Codespaces 개발 환경</td></tr>
 <tr><td><strong>개발 도구</strong></td><td>Claude Code (요청 → 구현 → 테스트 → 화면 확인 → 배포 반복)</td></tr>
 </tbody>
@@ -507,12 +507,21 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
 <li><strong>🛠 직원이 처리하기</strong>: 업무 카드의 버튼 하나로 담당 직원이 진행 중 → 결과물 작성 → 산출물 저장 → 검토까지 끝냅니다. 완료는 대표가 확인한 뒤에 합니다.</li>
 <li><strong>🔀 GitHub PR</strong>: 개발 부서 직원이 저장소 파일을 읽고, 새 브랜치에 커밋해 PR을 엽니다. PR 링크는 산출물로 남습니다.</li>
 <li><strong>대회의실 전체 회의</strong>: 안건을 넣으면 관련 직원이 의견을 내고, 결정 사항과 담당 업무가 게시판에 등록됩니다.</li>
-<li><strong>지역 이동</strong>: 학교 · 김천 시내 · 부항댐 · 사명대사공원(직지사 · 김밥축제)을 버스로, 서울은 김천역에서 기차로. 정류장마다 노선이 다릅니다.</li>
+<li><strong>지역 이동</strong>: 학교 · 김천 시내 · 부항댐 · 사명대사공원(직지사 · 김밥축제)은 버스로, 서울 · 부산 · 강릉은 기차로. 김천역 · 서울역 · 부산역 · 강릉역이 서로 오가고, 정류장마다 버스 노선이 다릅니다.</li>
+<li><strong>🌊 부산 · 🌅 강릉</strong>: 부산은 역 앞 차이나타운 · 숙소 · 맛집 골목 · 마린시티 고층 빌딩과 아래쪽 해운대 해변, 밤에 빛나는 광안대교. 강릉은 중앙시장 · 초당순두부 · 횟집 거리 · 안목 커피거리와 오른쪽 동해, 바다로 뻗은 전망대에서 <strong>새벽 5~8시 일출</strong>이 떠오릅니다.</li>
+<li><strong>날짜와 시각으로 움직이는 세계</strong>: 12월 25일까지 눈 덮인 크리스마스 광장과 큰 트리, 12월 26일~1월 1일 새해 맞이 무대 · 제야의 종 · 불꽃놀이. 청와대 · 국방부 앞 헌병은 2시간마다 교대식을 하고, 명동 · 사명대사공원 등에는 시민이 오갑니다.</li>
 <li><strong>생활</strong>: 게임 시간에 따라 직원이 출근 · 식사 · 퇴근하고, 카페 · 체육관 · 공원에서 쉬면 사기가 오르며 미니게임도 있습니다.</li>
 <li><strong>계정과 동기화</strong>: 구글 로그인, 계정 등급(대표 · 프로 · 일반), PC와 휴대폰 기록 동기화.</li>
+<li><strong>📨 손님 요청</strong>: 대표가 아닌 계정은 손님으로 맞이합니다. 손님의 부탁은 바로 업무가 되지 않고 대표 요청함에 올라가며, 대표가 승인 · 반려 · 완료 알림을 보내면 손님이 “내 요청”에서 확인합니다.</li>
 </ul>
 <figure><img loading="lazy" src="assets/img/aioffice-board-20261204.jpg" alt="업무 현황판 칸반과 업무 상세의 처리하기 버튼"><figcaption>업무 현황판: 카드에서 담당 직원에게 처리를 맡김</figcaption></figure>
 <figure><img loading="lazy" src="assets/img/aioffice-meeting-20261204.jpg" alt="대회의실 회의 결과: 결정 사항과 담당 배정 표"><figcaption>대회의실 전체 회의 결과가 게시판 업무로 등록됨</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-gangneung-20261205.jpg" alt="강릉 일출 전망대: 바다 위 데크 오른쪽에서 해가 떠오르고 바다에 금빛 물결이 반짝이는 장면"><figcaption>강릉 일출 전망대 (새벽 5~8시, 해가 떠오르며 바다에 윤슬이 번짐)</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-busan-20261205.jpg" alt="밤의 해운대 해변과 무지갯빛 조명이 켜진 광안대교"><figcaption>밤의 부산 해운대 해변과 광안대교 조명</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-busan-food-20261205.jpg" alt="부산 맛집 골목: 낙곱새 · 물떡 · 빵집 · 카페 가게와 노점, 오가는 시민"><figcaption>부산 맛집 골목을 오가는 시민 NPC</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-xmas-20261205.jpg" alt="눈 덮인 크리스마스 광장의 큰 트리, 선물 상자와 눈사람"><figcaption>12월 크리스마스 광장 (저녁 6시부터 트리 전구가 반짝임)</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-newyear-20261205.jpg" alt="Happy New Year 2027 무대와 제야의 종, 밤하늘 불꽃놀이"><figcaption>12월 26일부터 열리는 새해 맞이 행사장</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-guards-20261205.jpg" alt="청와대 정문 앞 횡단보도와 교대하는 헌병 1조 · 2조"><figcaption>청와대 앞 헌병 교대식 (짝수 시 정각)</figcaption></figure>
 <h3>🔀 GitHub 연동을 안전하게</h3>
 <ul>
 <li>AI에게 쓰기 권한을 주는 기능이라 <strong>할 수 있는 일을 먼저 좁혔습니다.</strong> 도구는 파일 목록 · 파일 읽기 · PR 만들기 3개뿐입니다.</li>
@@ -523,7 +532,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
 <hr />
 <h2>🪵 4. 아키텍처 및 시스템 구조</h2>
 <pre><code class="language-text">브라우저 (PC · 휴대폰)
-  React 19 UI + Canvas 엔진 (지도 19곳, 길찾기, 충돌, 조명)
+  React 19 UI + Canvas 엔진 (지도 21곳, 길찾기, 충돌, 조명, 시민 NPC)
   Zustand 저장소 (업무 · 산출물 · 대화 · 사기)
      │  로그인 쿠키 · SSE 스트리밍
      ▼
@@ -531,7 +540,9 @@ Hono 서버
   ├─ 인증 · 계정 등급 (Google ID 토큰 검증, 세션 쿠키)
   ├─ /api/chat : 직원 프롬프트 + 게시판 상황 → Claude 도구 루프
   │     ├─ 게시판 도구 (업무 등록 · 상태 변경 · 산출물 저장)
-  │     └─ GitHub 도구 (목록 · 읽기 · PR)  ← 대표 + 개발 직원만
+  │     ├─ GitHub 도구 (목록 · 읽기 · PR)  ← 대표 + 개발 직원만
+  │     └─ 손님 대화: request_to_owner 하나만 → 대표 요청함
+  ├─ /api/requests : 손님 요청 (승인 · 반려 · 완료 알림)
   ├─ /api/meeting : 회의 진행
   └─ /api/save : 기기 간 기록 합치기
      │
@@ -562,6 +573,16 @@ Hono 서버
 <h3>4) LIVE로 바꿨는데 직원이 예시 답만 하던 문제</h3>
 <ul>
 <li>배포 로그의 <code>[DEMO …] API 키가 없습니다</code> 한 줄로 원인을 찾았습니다. 서버 시작 로그와 서버 상태 창에 <strong>왜 DEMO인지</strong>를 적어 두었던 것이 도움이 됐습니다. 환경변수 저장 뒤 다시 배포해야 반영된다는 것도 이때 익혔습니다.</li>
+</ul>
+<h3>5) 손님 계정이 “대표님”으로 불리며 바로 업무를 만들던 문제</h3>
+<ul>
+<li><strong>문제</strong>: 프로 · 일반 계정으로 들어와도 직원이 “대표님”이라고 부르고, 부탁을 바로 업무 게시판에 올렸습니다.</li>
+<li><strong>해결</strong>: 대표가 아닌 계정은 손님으로 대하고, 손님 대화에는 <code>request_to_owner</code> 도구 하나만 넘깁니다. 계정 등급은 서버가 요청마다 확인하고(처리하기 · 회의 · 승인 API는 403), 대기 5건 · 하루 20건 한도를 두었습니다. 대표가 승인해야 업무가 됩니다.</li>
+</ul>
+<h3>6) 가끔만 실패하던 시민 NPC 테스트</h3>
+<ul>
+<li><strong>원인</strong>: 시민의 목적지는 자기 구역 안이었지만, 길찾기가 장애물을 피해 구역 밖으로 돌아가는 길을 고를 때가 있었습니다. 무작위라서 몇 번에 한 번만 실패했습니다.</li>
+<li><strong>해결</strong>: 구역 밖을 지나는 길은 고르지 않고 잠깐 쉬었다 다시 찾게 했습니다. 고친 뒤 테스트를 여러 번 반복 실행해 다시 실패하지 않는 것을 확인했습니다.</li>
 </ul>
 <hr />
 <h2>📈 6. 성과 및 회고</h2>
