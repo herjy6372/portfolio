@@ -491,7 +491,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
           <div>
             <div class="pf-type">Web App · Claude API · AI 에이전트</div>
             <h3>TeraBlack 스쿨 오피스 <span>AI School Office</span></h3>
-            <p class="desc">2D 픽셀 학교 캠퍼스를 걸어 다니며 AI 직원 21명(15개 부서)에게 말을 걸어 일을 맡기는 가상 오피스. 직원은 Claude API의 도구 호출로 업무 게시판을 정리하고 산출물을 저장하며, 개발 부서 직원은 GitHub 저장소를 읽고 PR(변경 제안)까지 올립니다. Claude Code와 함께 기획부터 Render 배포까지 진행했습니다.</p>
+            <p class="desc">2D 픽셀 학교 캠퍼스를 걸어 다니며 AI 직원 15명(비서실 · 기획&amp;홍보부 · 웹 개발부 · 앱 개발부)에게 말을 걸어 일을 맡기는 가상 오피스. 직원은 Claude API의 도구 호출로 업무 게시판을 정리하고 산출물을 저장하며, 웹 · 앱 개발부 직원은 GitHub 저장소를 읽고 PR(변경 제안)까지 올립니다. Claude Code와 함께 기획부터 Render 배포까지 진행했습니다.</p>
             <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>능동적인 직원: 평일 09~18시 아침 회의 → 회의에서 정한 일을 직접 걸어 다니며 처리, 점심 자율, 저녁·주말엔 버스·기차 여행(순간이동 없음), 업무 시간 밖엔 📱 깨톡으로 업무 지시</li><li>웹에서 바로 쓰거나 📲 앱으로 설치(PWA): 기기·브라우저별 설치 안내, 카카오톡 등 앱 안 브라우저는 기본 브라우저로 열기</li><li>단위 테스트 412개 + Playwright 화면 테스트 87개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
             <div class="pf-stack"><span>TypeScript</span><span>React 19</span><span>Canvas</span><span>Zustand</span><span>Hono</span><span>Claude API</span><span>GitHub API</span><span>Neon Postgres</span><span>Vitest</span><span>Playwright</span><span>Render</span></div>
             <div class="pf-status" data-status-key="ai-office" aria-label="출시 상태"></div>
@@ -672,7 +672,7 @@ Cloud Firestore
 </template>
 
 <template id="mdSrc8">
-<h1>🏫 TeraBlack 스쿨 오피스 — AI 직원 21명과 일하는 2D 픽셀 가상 오피스</h1>
+<h1>🏫 TeraBlack 스쿨 오피스 — AI 직원 15명과 일하는 2D 픽셀 가상 오피스</h1>
 <blockquote>
 <p><strong>개발 기간:</strong> 2026.12 (개인 프로젝트, Claude Code와 함께 1인 기획·개발)<br />
 <strong>플랫폼:</strong> 웹 (PC · 휴대폰 브라우저)<br />
@@ -682,7 +682,7 @@ Cloud Firestore
 <figure><img loading="lazy" src="assets/img/aioffice-cover-20261204.jpg" alt="밤의 본교 앞 광장에 대표 캐릭터가 서 있는 게임 화면"><figcaption>밤의 본교 앞 (게임 시간에 따라 낮·저녁·밤이 바뀜)</figcaption></figure>
 <hr />
 <h2>💡 1. 프로젝트 소개</h2>
-<p><strong>"TeraBlack 스쿨 오피스"</strong>는 학교 캠퍼스를 회사로 꾸민 2D 픽셀 게임 속에서 <strong>AI 직원 21명</strong>(비서실·개발실·게임 스튜디오·QA·인프라·마케팅 등 15개 부서)에게 말을 걸어 일을 맡기는 가상 오피스입니다.</p>
+<p><strong>"TeraBlack 스쿨 오피스"</strong>는 학교 캠퍼스를 회사로 꾸민 2D 픽셀 게임 속에서 <strong>AI 직원 15명</strong>(비서실 · 기획&amp;홍보부 · 웹 개발부 · 앱 개발부, 13개 팀)에게 말을 걸어 일을 맡기는 가상 오피스입니다.</p>
 <p>처음에는 직원과 대화만 할 수 있었는데, 직접 써 보니 <strong>“직원이 정말 일을 하는가?”</strong>라는 의문이 들었습니다. 대화가 끝나면 업무가 그대로 멈춰 있었기 때문입니다. 그래서 직원이 Claude API의 <strong>도구 호출</strong>로 업무 게시판을 직접 바꾸고 결과물을 저장하게 만들었고, 마지막에는 개발 부서 직원이 <strong>실제 GitHub 저장소를 읽고 PR을 올리도록</strong> 연결했습니다.</p>
 <hr />
 <h2>🛠 2. 사용 기술 및 개발 환경 (Tech Stack)</h2>
