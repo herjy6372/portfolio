@@ -18,7 +18,7 @@ AI 도구(Claude, Gemini, ChatGPT Codex)를 활용해 기획부터 설계, 구�
 | 루티니 | Flutter 앱 | Health Connect·HealthKit 연동(걸음 수·운동 거리·체중), 권한 팝업 없는 자동 동기화, 홈 화면 위젯, Hive, Firestore | [코드](https://github.com/herjy6372/routiny) · Google Play 비공개 테스트 |
 | 한국 랜덤여행 | Flutter 앱 | CustomPainter·GeoJSON 지도, Provider, Hive, Firebase Auth·Firestore | [코드](https://github.com/herjy6372/randomtravel) · Google Play 비공개 테스트 |
 | TeraBlack 스쿨 오피스 | 웹앱 · AI 에이전트 | TypeScript, React 19, Canvas 게임 엔진, Hono, Claude API(스트리밍·도구 사용), GitHub PR 연동, Neon Postgres, Google 로그인, Vitest·Playwright, Render | [체험](https://terablack-school-office.onrender.com) (구글 로그인 필요) · 코드 비공개 |
-| 언제 와요? (가족 보드) | 웹앱 · PWA | Vanilla JS, Firestore 실시간 동기화, Firebase Auth 구글 로그인, Security Rules(가족 계정만·내보내기), 홈 화면 추가 안내·움직이는 그림(1.3.0), 에뮬레이터 규칙 테스트·Playwright, Firebase Hosting(GitHub Actions 자동 배포) | [체험](https://family-board-f3dfe.web.app) (구글 로그인) · 코드 비공개 |
+| 언제 와요? (가족 보드) | 웹앱 · PWA | Vanilla JS, Firestore 실시간 동기화, Firebase Auth 구글 로그인, Security Rules(가족 계정만·내보내기), 홈 화면 추가 안내·움직이는 그림(1.3.0), 가족 호칭·기타(1.4.0), 에뮬레이터 규칙 테스트·Playwright, Firebase Hosting(GitHub Actions 자동 배포) | [체험](https://family-board-f3dfe.web.app) (구글 로그인) · 코드 비공개 |
 
 ## 출시 상태 배지 (`status.json`)
 
