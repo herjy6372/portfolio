@@ -492,7 +492,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <div class="pf-type">Web App · Claude API · AI 에이전트</div>
             <h3>TeraBlack 스쿨 오피스 <span>AI School Office</span></h3>
             <p class="desc">2D 픽셀 학교 캠퍼스를 걸어 다니며 AI 직원 21명(15개 부서)에게 말을 걸어 일을 맡기는 가상 오피스. 직원은 Claude API의 도구 호출로 업무 게시판을 정리하고 산출물을 저장하며, 개발 부서 직원은 GitHub 저장소를 읽고 PR(변경 제안)까지 올립니다. Claude Code와 함께 기획부터 Render 배포까지 진행했습니다.</p>
-            <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>단위 테스트 387개 + Playwright 화면 테스트 83개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
+            <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>능동적인 직원: 평일 09~18시 아침 회의 → 회의에서 정한 일을 직접 걸어 다니며 처리, 점심 자율, 저녁·주말엔 버스·기차 여행(순간이동 없음), 업무 시간 밖엔 📱 깨톡으로 업무 지시</li><li>단위 테스트 395개 + Playwright 화면 테스트 84개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
             <div class="pf-stack"><span>TypeScript</span><span>React 19</span><span>Canvas</span><span>Zustand</span><span>Hono</span><span>Claude API</span><span>GitHub API</span><span>Neon Postgres</span><span>Vitest</span><span>Playwright</span><span>Render</span></div>
             <div class="pf-status" data-status-key="ai-office" aria-label="출시 상태"></div>
             <div class="pf-links">
@@ -689,7 +689,7 @@ Cloud Firestore
 <tr><td><strong>서버</strong></td><td>Hono (Node), zod 입력 검증, SSE 스트리밍</td></tr>
 <tr><td><strong>AI</strong></td><td>Claude API (@anthropic-ai/sdk 스트리밍, 도구 사용 루프)</td></tr>
 <tr><td><strong>연동</strong></td><td>GitHub REST (Git Data API · Pull Requests), Google 로그인, Neon Postgres</td></tr>
-<tr><td><strong>테스트</strong></td><td>Vitest 387개, Playwright 83개 (PC · 모바일), 가짜 Claude · GitHub 서버</td></tr>
+<tr><td><strong>테스트</strong></td><td>Vitest 395개, Playwright 84개 (PC · 모바일), 가짜 Claude · GitHub 서버</td></tr>
 <tr><td><strong>배포</strong></td><td>Render (main에 push하면 자동 배포), GitHub Codespaces 개발 환경</td></tr>
 <tr><td><strong>개발 도구</strong></td><td>Claude Code (요청 → 구현 → 테스트 → 화면 확인 → 배포 반복)</td></tr>
 </tbody>
@@ -800,6 +800,7 @@ Hono 서버
 <table>
 <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>상태</th><th>자세히</th></tr></thead>
 <tbody>
+<tr><td>0.4.0</td><td>2026.12.06</td><td>능동적인 직원(걸어서 회의 · 업무 · 점심 · 여행), 📱 깨톡, 대표 이력 고정 NPC, 서울 남산타워 · 국립중앙박물관 · 현충원</td><td>배포 대기</td><td>17번</td></tr>
 <tr><td>0.3.0</td><td>2026.12.05</td><td>블로그 · 포트폴리오에 0.3.0 반영</td><td>게시</td><td>16번</td></tr>
 <tr><td>0.3.0</td><td>2026.12.05</td><td>역 안내 문구를 “OO역에서 기차타기”로 통일</td><td>배포</td><td>15번</td></tr>
 <tr><td>0.3.0</td><td>2026.12.05</td><td>부산 · 강릉 지역, 4개 역 기차 노선, 강릉 일출</td><td>배포</td><td>14번</td></tr>
@@ -955,6 +956,43 @@ Hono 서버
 <li>포트폴리오: 요약 · 작업과정 갱신, 스크린샷 6장, 이 업데이트 기록</li>
 <li>스크린샷은 게임 주소에 <code>?date=</code> · <code>?time=</code>을 붙여 크리스마스 밤 · 새해 · 새벽 일출 장면을 고정해 촬영</li>
 </ul>
+</details>
+<details class="md-fold"><summary>🚶 17. 능동적인 직원 · 깨톡 · 고정 NPC · 서울 명소 (v0.4.0, 2026.12.06) <span>펼쳐 보기</span></summary>
+<h3>🙋 1) 대표 요청</h3>
+<ul>
+<li>직원이 실제 사람처럼 능동적으로 움직이기: 업무는 평일 09:00~18:00만, 필요하면 휴대폰(깨톡)으로 업무 지시</li>
+<li>업무 시간엔 회의실에서 회의하고 회의 내용대로 움직여 일하기 (순간이동 · 회의 시간에 방에 가만히 있기 금지)</li>
+<li>업무 밖엔 숙소 · 체육시설 · 도서관 · 급식실, 버스 타고 부항댐, 서울 · 부산 등 여행 / 점심 12:00~13:00는 자율</li>
+<li>대표 이력을 알려 주는 고정 NPC 3곳(대표실 · 학교 정문 표지판 · 국방부 정문 근무병), 서울 맵에 남산타워 · 중앙박물관 · 현충원 (연말 행사장은 그대로)</li>
+</ul>
+<h3>✅ 2) 구현</h3>
+<ul>
+<li><strong>하루 계획</strong>: 날짜마다 결정적인 계획(같은 날은 같은 일정). 평일 09:00 · 09:20 · 09:40 층별 아침 회의(하나 · 서연 · 하준 주재) → 안건에서 나온 일(동료 자리 협의 · 도서관 조사 · 카페 통화 · 대표실 보고 · 소회의)을 근무 중 직접 다니며 처리</li>
+<li><strong>점심 자율</strong>: 12:00~12:20 사이 각자 출발(아침을 거르면 12시 정각), 급식실 또는 카페 30~45분, 남는 시간은 산책 · 커피 · 라운지. 오후엔 출출한 직원이 간식</li>
+<li><strong>여가 · 여행</strong>: 저녁 식사 후 운동 · 독서 · 라운지 · 산책 · 버스 타고 시내 나들이. 주말엔 브런치 후 부항댐 · 김천 시내 · 직지사 · 서울 · 부산 · 강릉으로 버스 · 기차 여행(명소 3곳)</li>
+<li><strong>순간이동 없는 이동</strong>: 장소가 바뀔 때마다 출입구 · 버스 정류장 · 기차역을 잇는 최단 경로를 계산하고, 맵 안에서는 길찾기로 걷고 정류장 · 역에서는 서서 기다림. 엔진은 남은 시간에 맞춰 걷는 속도를 조절</li>
+<li><strong>📱 깨톡</strong>: 업무 시간 밖에 직접 말을 걸면 가벼운 대화만. HUD 깨톡 버튼 · 빈 책상 · 일과표에서 깨톡을 보내면 직원이 본교 자리로 걸어 나와 90분 근무. 대표가 연 전체 회의엔 참석자가 걸어와 착석</li>
+<li><strong>고정 NPC</strong>: 대표실 의자의 대표, 학교 정문 표지판, 서울 국방부 정문 근무병 — 클릭하면 요청한 안내 문구 그대로 표시</li>
+<li><strong>서울 확장</strong>: 맵을 아래로 넓혀(높이 64 → 80) 남산 N서울타워(사랑의 자물쇠 · 밤 조명), 국립중앙박물관(열린마당 · 거울못) · 용산가족공원, 국립서울현충원(현충탑 · 묘역) · 동작대교, 큰길 횡단보도 2곳 추가. 연말 행사장은 그대로</li>
+</ul>
+<h3>🐞 3) 문제 해결</h3>
+<ul>
+<li>같은 심부름이 하루에 여러 번 반복되고 5분짜리 토막 일정이 생김 → 같은 일은 한 번만, 심부름 앞뒤로 자리 근무 5분 이상, 점심이 10분 미만 남으면 13시까지 이어서</li>
+<li>대표가 연 회의와 원래 회의실 일정이 겹쳐 같은 의자에 두 명 → 회의 중엔 다른 직원의 회의실 일정을 자기 자리로 옮김</li>
+<li>맵에 들어가자마자 걷는 직원을 붙이다가 길 정보가 아직 없어 오류 → 사람 배치를 먼저 하고 걷는 직원을 맞추도록 순서 변경</li>
+<li>오늘(실제 날짜)이 일요일이라 화면 테스트가 주말 일정으로 돌던 문제 → 테스트 날짜를 평일로 고정</li>
+</ul>
+<h3>🧪 4) 테스트</h3>
+<ul>
+<li>단위 395개: 하루 연속성, 평일만 근무, 시설 운영 시간, 회의 → 업무, 점심 자율, 여행, 순간이동 없음(하루 내내 한 걸음 2.5칸 미만), 경로, 좌석 중복 없음, 깨톡, 고정 NPC 문구, 서울 명소 도달</li>
+<li>화면 테스트 84개: 1층에서 계단을 올라 대회의실까지 걸어오는 회의, 깨톡 목록 · 빈 책상 깨톡, 저녁엔 가벼운 대화만 등</li>
+</ul>
+<figure><img loading="lazy" src="assets/img/aioffice-walk-20261206.jpg" alt="퇴근 후 교정을 산책하는 직원들"><figcaption>퇴근 후 교정을 산책하는 직원들 (18:03)</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-kakao-20261206.jpg" alt="깨톡 목록"><figcaption>업무 시간 밖엔 📱 깨톡으로 업무 지시</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-ceo-20261206.jpg" alt="대표실의 대표 NPC 안내"><figcaption>대표실 고정 NPC</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-soldier-20261206.jpg" alt="국방부 정문 근무병 안내"><figcaption>국방부 정문 근무병</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-namsan-20261206.jpg" alt="밤의 남산 N서울타워"><figcaption>남산 N서울타워 (밤)</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-cemetery-20261206.jpg" alt="국립서울현충원"><figcaption>국립서울현충원 · 동작대교</figcaption></figure>
 </details>
 </template>
 
