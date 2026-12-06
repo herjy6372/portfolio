@@ -20,6 +20,18 @@ AI 도구(Claude, Gemini, ChatGPT Codex)를 활용해 기획부터 설계, 구�
 | TeraBlack 스쿨 오피스 | 웹앱 · AI 에이전트 | TypeScript, React 19, Canvas 게임 엔진, Hono, Claude API(스트리밍·도구 사용), GitHub PR 연동, Neon Postgres, Google 로그인, Vitest·Playwright, Render | [체험](https://terablack-school-office.onrender.com) (구글 로그인 필요) · 코드 비공개 |
 | 언제 와요? (가족 보드) | 웹앱 · PWA | Vanilla JS, Firestore 실시간 동기화, Firebase Auth 구글 로그인, Security Rules(가족 계정만·내보내기), 홈 화면 추가 안내·움직이는 그림(1.3.0), 에뮬레이터 규칙 테스트·Playwright, Firebase Hosting | [예시 보드](https://family-board-f3dfe.web.app/?demo=1) · [체험](https://family-board-f3dfe.web.app) (구글 로그인) · 코드 비공개 |
 
+## 출시 상태 배지 (`status.json`)
+
+포트폴리오 카드와 블로그 프로젝트 페이지의 상태 배지는 모두 이 저장소의 `status.json` **하나**를 읽어 그립니다.
+
+| 값 | 배지 | 뜻 |
+|---|---|---|
+| `released` | 🟢 출시됨 | 배포되어 누구나 사용할 수 있음 |
+| `beta` | 🔵 베타 | 비공개 테스트 중, 곧 출시 |
+| `private` | 🔴 비공개 베타 | 내부에서 만드는 중, 아직 출시 전 |
+
+앱은 `android`, `ios` 두 개, 웹 프로젝트는 `web` 하나를 씁니다. 예를 들어 나의 할 일이 Play 스토어에 정식 출시되면 `"mytodo": { "android": "released", "ios": "private" }`로 한 단어만 바꿔 `main`에 반영하면, 1~2분 뒤 포트폴리오와 블로그에 함께 보입니다. 파일을 읽지 못하면 카드에 원래 있던 상태 글자가 그대로 보입니다.
+
 ## 구조
 
 ```

@@ -127,6 +127,15 @@ section{scroll-margin-top:80px}
 .pf-btn:hover{background:#181818;color:#fff}
 .pf-btn.muted{border-color:#ccc;color:#999;cursor:default}
 .pf-btn.muted:hover{background:none;color:#999}
+.pf-status{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.pf-status:empty{display:none}
+[data-status-fallback][hidden]{display:none}
+.st-badge{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:800;padding:6px 12px 6px 10px;border-radius:999px;border:1.4px solid currentColor;line-height:1}
+.st-badge .st-plat{color:#333;font-weight:700}
+.st-badge .st-dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.st-released{color:#15803d;background:#ecfdf3}
+.st-beta{color:#1d4ed8;background:#eff4ff}
+.st-private{color:#b91c1c;background:#fef2f2}
 .pf-preview{width:100%}
 .pf-preview-frame{border-radius:10px;overflow:hidden;background:#20242c;box-shadow:0 20px 50px rgba(20,30,45,.18)}
 .pf-preview-chrome{display:flex;gap:6px;padding:10px 12px;background:#2a2f3a}
@@ -357,8 +366,9 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">할 일·캘린더·통계를 중심으로 가계부·기분 기록·알람·메모(글 서식·손글씨 그림)·타이머·세계시각까지 하나로 관리하는 올인원 라이프 관리 앱. 10대부터 80대까지 쓰기 쉽도록 큰 글씨 모드, 대비를 높인 홈 메뉴, 삭제 되돌리기, 백업 파일을 갖췄고 Android·iOS 홈 화면 위젯 9종을 지원합니다.</p>
             <ul class="pf-highlights"><li>AdMob 하단 배너를 등급별로 노출 (프로·베타·관리자·학생 제외), UMP 광고 동의 → iOS 추적 허용(ATT) → SDK 초기화 순서 정리</li><li>메모에 글 서식(flutter_quill)과 펜·형광펜·지우개·글상자 그리기 판 추가, 화면 폭에 맞춰 2~6칸으로 바뀌는 메모 목록</li><li>R8·Dart 난독화로 Play의 DEX 최적화 경고를 해결하고 설치 크기 19.7MB → 12.8MB (v1.6.3 기준)</li><li>1분간 울리는 알람 화면 · 1·5·10·30분 다시 울림 (잠금 화면 위 표시, 네이티브 사운드)</li><li>홈 화면 위젯 9종 (Android RemoteViews · iOS WidgetKit, App Group 공유)</li><li>큰 글씨 모드 · 삭제 되돌리기 · JSON 백업 파일 · 홈 메뉴 켜고 끄기로 전 연령 사용성 개선</li></ul>
             <div class="pf-stack"><span>Flutter</span><span>Dart</span><span>Firebase Auth</span><span>Firestore</span><span>fl_chart</span><span>home_widget</span><span>WidgetKit</span><span>flutter_quill</span><span>AdMob</span><span>R8</span></div>
+            <div class="pf-status" data-status-key="mytodo" aria-label="출시 상태"></div>
             <div class="pf-links">
-              <span class="pf-btn muted">Google Play 비공개 테스트 중</span>
+              <span class="pf-btn muted" data-status-fallback>Google Play 비공개 테스트 중</span>
               <a class="pf-btn" href="https://github.com/herjy6372/mytodo" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a>
             </div>
             <div class="pf-process-toggle" data-src="mdSrc1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>작업과정 보기</div>
@@ -375,8 +385,9 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">645곡+ PDF 악보 뷰어와 InteractiveViewer 핀치줌/스크롤, CustomPainter 기반 필기 레이어(펜·형광펜·지우개)를 직접 구현한 악보 앱. 콘티·즐겨찾기·Firestore 동기화를 지원합니다.</p>
             <ul class="pf-highlights"><li>펜·형광펜·지우개·Undo/Redo 필기를 CustomPainter로 외부 패키지 없이 구현</li><li>MethodChannel로 Android(Kotlin)·iOS(Swift) 네이티브 파일 피커 직접 연동</li><li>성경 66권 오프라인 탑재(개역개정·개역한글·KJV 역본 전환), Isolate 파싱으로 프레임 드롭 방지</li></ul>
             <div class="pf-stack"><span>Flutter</span><span>Dart</span><span>pdfx</span><span>Firebase Auth</span><span>Firestore</span></div>
+            <div class="pf-status" data-status-key="bible-praise" aria-label="출시 상태"></div>
             <div class="pf-links">
-              <span class="pf-btn muted">Google Play 비공개 테스트 중</span>
+              <span class="pf-btn muted" data-status-fallback>Google Play 비공개 테스트 중</span>
               <a class="pf-btn" href="https://github.com/herjy6372/churchpraise-app" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a>
             </div>
             <div class="pf-process-toggle" data-src="mdSrc2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>작업과정 보기</div>
@@ -393,6 +404,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">예배 안내, 교회 소개·연혁, 새가족 안내, 교인 전용 로그인, 성경&amp;찬양 앱 비공개 테스트 신청을 갖춘 교회 홈페이지. HTML/CSS/JS로 직접 기획부터 배포까지 구축했습니다.</p>
             <ul class="pf-highlights"><li>서버 없이 GitHub Pages 정적 사이트에 Firebase 회원제(가입·승인·등급) 결합</li><li>1,225장 사진을 리사이즈·연도별 폴더로 정리해 저장소 용량 관리</li><li>무료 요금제 안에서 기능 범위를 정하고 개인정보 보호를 우선한 공개 범위 운영</li></ul>
             <div class="pf-stack"><span>HTML5</span><span>Firebase</span><span>GitHub Pages</span></div>
+            <div class="pf-status" data-status-key="church-website" aria-label="출시 상태"></div>
             <div class="pf-links">
               <span class="pf-btn muted">개인정보 보호를 위해 비공개</span>
             </div>
@@ -410,8 +422,9 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">TheMealDB 기반 요리명·재료 검색과 한↔영 자동 번역(검색어·결과·조리법), Hive 오프라인 캐싱을 적용한 글로벌 레시피 앱. Google 로그인 및 즐겨찾기 동기화를 지원합니다.</p>
             <ul class="pf-highlights"><li>API → Repository(Hive TTL 캐시) → Riverpod → UI 계층 분리로 오프라인 우선 설계</li><li>한↔영 자동 번역을 500자 청크·4개 배치로 처리해 무료 API 제한 회피</li><li>자체 점검으로 Firestore 필드 검증 부재·release debug 서명 폴백 등 배포 위험 사전 수정</li></ul>
             <div class="pf-stack"><span>Flutter</span><span>Riverpod</span><span>Dio</span><span>Hive</span><span>Firestore</span></div>
+            <div class="pf-status" data-status-key="my-recipe" aria-label="출시 상태"></div>
             <div class="pf-links">
-              <span class="pf-btn muted">Google Play 비공개 테스트 중</span>
+              <span class="pf-btn muted" data-status-fallback>Google Play 비공개 테스트 중</span>
               <a class="pf-btn" href="https://github.com/herjy6372/myrecipe" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a>
             </div>
             <div class="pf-process-toggle" data-src="mdSrc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>작업과정 보기</div>
@@ -427,6 +440,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">2026 경북게임개발사관학교 기초역량함양과정 ‘AI 바이브코딩 기반 웹 미니게임 개발’에서 ChatGPT Codex를 활용해 제작한 카드 짝 맞추기 게임입니다. 난이도별 50라운드 도전, 캐릭터 반응과 소리, Firebase 실시간 순위를 담았습니다.</p>
             <ul class="pf-highlights"><li>ChatGPT Codex로 기획·구현·검증까지 진행한 AI 바이브코딩 프로젝트</li><li>Firebase 익명 인증 + Firestore로 난이도별 실시간 순위 구현</li><li>서버 규칙으로 비정상 점수·연속 제출 제한, GitHub Pages 배포</li></ul>
             <div class="pf-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span><span>Firestore</span><span>GitHub Pages</span></div>
+            <div class="pf-status" data-status-key="card-flip" aria-label="출시 상태"></div>
             <div class="pf-links">
               <a class="pf-btn" href="https://herjy6372.github.io/cardflipmatch/" target="_blank" rel="noopener noreferrer">게임 플레이 ↗</a>
               <a class="pf-btn" href="https://github.com/herjy6372/cardflipmatch" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a>
@@ -444,8 +458,9 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">삼성 헬스·애플 건강의 걸음 수·운동 거리·체중을 자동으로 불러와 오늘의 운동 루틴 달성과 수면·컨디션을 함께 기록하는 루틴·컨디션 트래커. 온디바이스 페이스 코칭과 홈 화면 위젯을 지원합니다.</p>
             <ul class="pf-highlights"><li>Android Health Connect·iOS HealthKit을 하나의 서비스로 통합하고 플랫폼별 데이터 타입 분리</li><li>플러그인 소스 분석으로 숨은 권한 누락(<code>READ_TOTAL_CALORIES_BURNED</code>)을 찾아 권한 거부 문제 해결</li><li>앱 실행·복귀·15분 주기 자동 동기화를 권한 팝업 없는 silent 모드로 구현</li></ul>
             <div class="pf-stack"><span>Flutter</span><span>Dart</span><span>Health Connect</span><span>HealthKit</span><span>Hive</span><span>Firestore</span></div>
+            <div class="pf-status" data-status-key="routiny" aria-label="출시 상태"></div>
             <div class="pf-links">
-              <span class="pf-btn muted">Google Play 비공개 테스트 중</span>
+              <span class="pf-btn muted" data-status-fallback>Google Play 비공개 테스트 중</span>
               <a class="pf-btn" href="https://github.com/herjy6372/routiny" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a>
             </div>
             <div class="pf-process-toggle" data-src="mdSrc6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>작업과정 보기</div>
@@ -461,8 +476,9 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">발사대를 꾹 눌렀다 떼면 다트가 대한민국 지도 위 무작위 시·군·구로 날아가 다음 여행지를 정해주는 앱. 거주지로부터의 거리, 지역 특산물·가볼 만한 곳을 보여주고 몇 박 며칠 여행 계획까지 기록합니다.</p>
             <ul class="pf-highlights"><li>통계청 행정경계 GeoJSON(시군구 250개)을 <code>CustomPainter</code>로 직접 그리고, 경위도↔화면 좌표 투영을 구현</li><li>Ray casting 점-폴리곤 판정으로 착지 지점을 육지·북한·바다로 구분하고, 랜덤 착지는 항상 실제 시군구 안에 떨어지도록 보장</li><li>이름이 겹치는 시군(강원·경남 고성군)과 광주·전남 통합 표기를 시도 코드 기준으로 정확히 구분</li></ul>
             <div class="pf-stack"><span>Flutter</span><span>Dart</span><span>CustomPainter</span><span>GeoJSON</span><span>Provider</span><span>Hive</span><span>Firebase Auth</span><span>Firestore</span></div>
+            <div class="pf-status" data-status-key="random-travel" aria-label="출시 상태"></div>
             <div class="pf-links">
-              <span class="pf-btn muted">Google Play 비공개 테스트 중</span>
+              <span class="pf-btn muted" data-status-fallback>Google Play 비공개 테스트 중</span>
               <a class="pf-btn" href="https://github.com/herjy6372/randomtravel" target="_blank" rel="noopener noreferrer">GitHub 코드 ↗</a>
             </div>
             <div class="pf-process-toggle" data-src="mdSrc7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>작업과정 보기</div>
@@ -478,6 +494,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">2D 픽셀 학교 캠퍼스를 걸어 다니며 AI 직원 21명(15개 부서)에게 말을 걸어 일을 맡기는 가상 오피스. 직원은 Claude API의 도구 호출로 업무 게시판을 정리하고 산출물을 저장하며, 개발 부서 직원은 GitHub 저장소를 읽고 PR(변경 제안)까지 올립니다. Claude Code와 함께 기획부터 Render 배포까지 진행했습니다.</p>
             <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>단위 테스트 387개 + Playwright 화면 테스트 83개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
             <div class="pf-stack"><span>TypeScript</span><span>React 19</span><span>Canvas</span><span>Zustand</span><span>Hono</span><span>Claude API</span><span>GitHub API</span><span>Neon Postgres</span><span>Vitest</span><span>Playwright</span><span>Render</span></div>
+            <div class="pf-status" data-status-key="ai-office" aria-label="출시 상태"></div>
             <div class="pf-links">
               <a class="pf-btn" href="https://terablack-school-office.onrender.com" target="_blank" rel="noopener noreferrer">체험하기 ↗</a>
               <span class="pf-btn muted">코드 비공개 · 구글 로그인 필요</span>
@@ -495,6 +512,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <p class="desc">“엄마 언제 와요?”에 거실 태블릿 하나로 답하는 가족 상태 보드. 가족마다 지금 어디 있는지·언제 오는지·오늘 일정을 한 화면에 보여 주고, 휴대폰에서 버튼 한 번으로 상태를 바꾸면 모든 기기에 바로 반영됩니다. 구글 로그인한 가족 계정만 보드를 볼 수 있도록 Firestore 보안 규칙을 설계하고 에뮬레이터로 검증했습니다.</p>
             <ul class="pf-highlights"><li>가족 보드 하나 = Firestore 문서 하나. 바뀐 항목만 <code>members.엄마.status</code> 같은 경로로 보내 두 사람이 동시에 바꿔도 덮어쓰지 않음</li><li>“오후 6시 21분에 와요” 도착 진행 막대, 지난 시간 안내, 오늘 일정·루틴·픽업 담당·D-day·가족 메시지</li><li>거실 보드 모드: 전체 화면, 화면 꺼짐 방지(Wake Lock), 밤 9시~아침 7시 자동 어둡게, 홈 화면 앱(PWA)</li><li>구글 로그인 + 보안 규칙: 가족 계정만 읽기·쓰기, 가족 코드로는 자기 계정만 추가, 내보낸 계정은 다시 못 들어옴, 목록 조회는 내 보드만</li><li>1.3.0: 기기별 ‘홈 화면에 추가’ 안내 · 앱 설치 버튼, 상태가 바뀌면 등교 · 하교 · 출퇴근 · 장보기 이동 장면 애니메이션</li><li>규칙 테스트 39개 + Playwright 화면 테스트 30개(Firebase 에뮬레이터, 두 기기 동시 로그인)</li></ul>
             <div class="pf-stack"><span>Vanilla JS</span><span>ES Modules</span><span>PWA</span><span>Firestore</span><span>Firebase Auth</span><span>Security Rules</span><span>Firebase Hosting</span><span>Playwright</span></div>
+            <div class="pf-status" data-status-key="family-board" aria-label="출시 상태"></div>
             <div class="pf-links">
               <a class="pf-btn" href="https://family-board-f3dfe.web.app" target="_blank" rel="noopener noreferrer">우리 가족 보드 만들기 ↗</a>
               <span class="pf-btn muted">코드 비공개</span>
@@ -2899,6 +2917,38 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
 revealEls.forEach(el => revealObserver.observe(el));
+
+// ── 출시 상태 배지: status.json 하나로 포트폴리오와 블로그가 함께 바뀜 ──
+(async () => {
+  const boxes = document.querySelectorAll('[data-status-key]');
+  if (!boxes.length) return;
+  try {
+    const res = await fetch('status.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const d = await res.json();
+    boxes.forEach((box) => {
+      const p = d.projects?.[box.dataset.statusKey];
+      if (!p) return;
+      box.replaceChildren(...['android', 'ios', 'web'].filter((k) => p[k]).map((k) => {
+        const st = d.statuses[p[k]];
+        if (!st) return document.createTextNode('');
+        const b = document.createElement('span');
+        b.className = 'st-badge st-' + p[k];
+        b.title = st.desc_ko;
+        const plat = document.createElement('span');
+        plat.className = 'st-plat';
+        plat.textContent = d.platforms[k]?.ko || k;
+        const dot = document.createElement('span');
+        dot.className = 'st-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        b.append(plat, dot, document.createTextNode(st.ko));
+        return b;
+      }));
+      // 배지가 그려지면 예전 상태 글자는 숨김 (파일을 못 읽으면 그대로 보임)
+      box.parentElement.querySelectorAll('[data-status-fallback]').forEach((el) => { el.hidden = true; });
+    });
+  } catch (e) { /* 상태 파일을 못 읽으면 기존 글자를 그대로 둠 */ }
+})();
 </script>
 
 </body>

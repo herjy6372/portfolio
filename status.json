@@ -1,0 +1,25 @@
+{
+  "_사용법": "상태를 바꾸려면 projects 아래 값만 고치세요. released = 출시됨(초록), beta = 베타(파랑), private = 비공개 베타(빨강). main에 반영되면 1~2분 뒤 포트폴리오와 블로그에 함께 보입니다.",
+  "updated": "2026-12-06",
+  "statuses": {
+    "released": { "ko": "출시됨", "en": "Released", "desc_ko": "배포되어 누구나 사용할 수 있어요", "desc_en": "Live and available to everyone" },
+    "beta": { "ko": "베타", "en": "Beta", "desc_ko": "비공개 테스트 중이에요. 곧 출시돼요", "desc_en": "In closed testing, launching soon" },
+    "private": { "ko": "비공개 베타", "en": "Private beta", "desc_ko": "내부에서 만드는 중이라 아직 출시하지 않았어요", "desc_en": "Being built internally, not released yet" }
+  },
+  "platforms": {
+    "android": { "ko": "Android", "en": "Android" },
+    "ios": { "ko": "iOS · iPadOS", "en": "iOS · iPadOS" },
+    "web": { "ko": "Web", "en": "Web" }
+  },
+  "projects": {
+    "mytodo": { "android": "beta", "ios": "private" },
+    "bible-praise": { "android": "beta", "ios": "private" },
+    "routiny": { "android": "beta", "ios": "private" },
+    "random-travel": { "android": "beta", "ios": "private" },
+    "my-recipe": { "android": "beta", "ios": "private" },
+    "church-website": { "web": "released" },
+    "card-flip": { "web": "released" },
+    "ai-office": { "web": "released" },
+    "family-board": { "web": "released" }
+  }
+}
