@@ -492,7 +492,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <div class="pf-type">Web App · Claude API · AI 에이전트</div>
             <h3>TeraBlack 스쿨 오피스 <span>AI School Office</span></h3>
             <p class="desc">2D 픽셀 학교 캠퍼스를 걸어 다니며 AI 직원 21명(15개 부서)에게 말을 걸어 일을 맡기는 가상 오피스. 직원은 Claude API의 도구 호출로 업무 게시판을 정리하고 산출물을 저장하며, 개발 부서 직원은 GitHub 저장소를 읽고 PR(변경 제안)까지 올립니다. Claude Code와 함께 기획부터 Render 배포까지 진행했습니다.</p>
-            <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>능동적인 직원: 평일 09~18시 아침 회의 → 회의에서 정한 일을 직접 걸어 다니며 처리, 점심 자율, 저녁·주말엔 버스·기차 여행(순간이동 없음), 업무 시간 밖엔 📱 깨톡으로 업무 지시</li><li>단위 테스트 395개 + Playwright 화면 테스트 84개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
+            <ul class="pf-highlights"><li>Claude API 스트리밍 + 도구 루프로 직원이 게시판 업무를 등록·진행·검토로 옮기고 결과물을 업무에 묶어 저장 (“직원이 처리하기” 버튼)</li><li>GitHub 연동: 새 브랜치 커밋 → PR만 생성, 기본 브랜치 쓰기 금지·허용 저장소·워크플로/비밀 파일 차단·대표 계정의 개발 직원만 허용</li><li>직접 만든 Canvas 엔진(16px 타일·길찾기·충돌)으로 캠퍼스·김천 시내·부항댐·사명대사공원·서울·부산·강릉 등 지도 21곳, 버스와 4개 역 사이 기차 이동</li><li>날짜·시각에 따라 바뀌는 세계: 크리스마스 광장·새해 불꽃놀이, 강릉 새벽 일출, 2시간마다 헌병 교대식, 돌아다니는 시민 NPC</li><li>구글 로그인·계정 등급(대표·프로·일반), 대표가 아닌 계정의 부탁은 대표 승인을 거쳐 업무로, Neon Postgres로 PC·휴대폰 기록 동기화, API 키 없이도 도는 DEMO 모드</li><li>능동적인 직원: 평일 09~18시 아침 회의 → 회의에서 정한 일을 직접 걸어 다니며 처리, 점심 자율, 저녁·주말엔 버스·기차 여행(순간이동 없음), 업무 시간 밖엔 📱 깨톡으로 업무 지시</li><li>웹에서 바로 쓰거나 📲 앱으로 설치(PWA): 기기·브라우저별 설치 안내, 카카오톡 등 앱 안 브라우저는 기본 브라우저로 열기</li><li>단위 테스트 412개 + Playwright 화면 테스트 87개(PC·모바일), 가짜 Claude·GitHub 서버로 실제 SDK 경로 검증</li></ul>
             <div class="pf-stack"><span>TypeScript</span><span>React 19</span><span>Canvas</span><span>Zustand</span><span>Hono</span><span>Claude API</span><span>GitHub API</span><span>Neon Postgres</span><span>Vitest</span><span>Playwright</span><span>Render</span></div>
             <div class="pf-status" data-status-key="ai-office" aria-label="출시 상태"></div>
             <div class="pf-links">
@@ -689,7 +689,7 @@ Cloud Firestore
 <tr><td><strong>서버</strong></td><td>Hono (Node), zod 입력 검증, SSE 스트리밍</td></tr>
 <tr><td><strong>AI</strong></td><td>Claude API (@anthropic-ai/sdk 스트리밍, 도구 사용 루프)</td></tr>
 <tr><td><strong>연동</strong></td><td>GitHub REST (Git Data API · Pull Requests), Google 로그인, Neon Postgres</td></tr>
-<tr><td><strong>테스트</strong></td><td>Vitest 395개, Playwright 84개 (PC · 모바일), 가짜 Claude · GitHub 서버</td></tr>
+<tr><td><strong>테스트</strong></td><td>Vitest 412개, Playwright 87개 (PC · 모바일), 가짜 Claude · GitHub 서버</td></tr>
 <tr><td><strong>배포</strong></td><td>Render (main에 push하면 자동 배포), GitHub Codespaces 개발 환경</td></tr>
 <tr><td><strong>개발 도구</strong></td><td>Claude Code (요청 → 구현 → 테스트 → 화면 확인 → 배포 반복)</td></tr>
 </tbody>
@@ -800,6 +800,7 @@ Hono 서버
 <table>
 <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>상태</th><th>자세히</th></tr></thead>
 <tbody>
+<tr><td>0.5.0</td><td>2026.12.06</td><td>📲 앱으로 설치하기(PWA): 매니페스트 · 아이콘 · 서비스 워커, 기기별 설치 안내</td><td>배포 대기</td><td>18번</td></tr>
 <tr><td>0.4.0</td><td>2026.12.06</td><td>능동적인 직원(걸어서 회의 · 업무 · 점심 · 여행), 📱 깨톡, 대표 이력 고정 NPC, 서울 남산타워 · 국립중앙박물관 · 현충원</td><td>배포 대기</td><td>17번</td></tr>
 <tr><td>0.3.0</td><td>2026.12.05</td><td>블로그 · 포트폴리오에 0.3.0 반영</td><td>게시</td><td>16번</td></tr>
 <tr><td>0.3.0</td><td>2026.12.05</td><td>역 안내 문구를 “OO역에서 기차타기”로 통일</td><td>배포</td><td>15번</td></tr>
@@ -993,6 +994,34 @@ Hono 서버
 <figure><img loading="lazy" src="assets/img/aioffice-soldier-20261206.jpg" alt="국방부 정문 근무병 안내"><figcaption>국방부 정문 근무병</figcaption></figure>
 <figure><img loading="lazy" src="assets/img/aioffice-namsan-20261206.jpg" alt="밤의 남산 N서울타워"><figcaption>남산 N서울타워 (밤)</figcaption></figure>
 <figure><img loading="lazy" src="assets/img/aioffice-cemetery-20261206.jpg" alt="국립서울현충원"><figcaption>국립서울현충원 · 동작대교</figcaption></figure>
+</details>
+<details class="md-fold"><summary>📲 18. 앱으로 설치하기 (v0.5.0, 2026.12.06) <span>펼쳐 보기</span></summary>
+<h3>🙋 1) 대표 요청</h3>
+<ul>
+<li>AI 사무실도 웹 또는 앱에서 바로 실행할 수 있도록 안내와 함께 설치 기능 추가</li>
+</ul>
+<h3>✅ 2) 구현</h3>
+<ul>
+<li><strong>PWA 기본</strong>: 매니페스트(이름 · standalone · 테마 색), 직접 그린 픽셀 학교 아이콘(192 · 512 · maskable · 아이폰용 180), iOS 홈 화면 메타 태그</li>
+<li><strong>서비스 워커</strong>: 화면은 항상 네트워크 먼저(새 배포가 바로 보임, 오프라인이면 마지막 화면), 해시가 붙은 빌드 파일 · 아이콘만 캐시, 로그인 · AI · 기록 동기화(<code>/api/</code>)는 건드리지 않음. 개발 서버 · 화면 테스트에는 등록하지 않음</li>
+<li><strong>📲 버튼</strong>(로그인 화면 · 게임 HUD, 휴대폰에선 아이콘만): 설치 창을 띄울 수 있는 브라우저(안드로이드 · PC 크롬/엣지)는 바로 설치 창, 아니면 기기별 안내 창</li>
+<li><strong>기기별 안내</strong>: 아이폰 · 아이패드 사파리(공유 → 홈 화면에 추가), 다른 iOS 브라우저, 안드로이드 크롬, 삼성 인터넷, PC 크롬 · 엣지, 맥 사파리(Dock에 추가), 파이어폭스(미지원 안내), 카카오톡 · 네이버 등 앱 안 브라우저(기본 브라우저로 열기 · 주소 복사)</li>
+<li>이미 앱으로 열었으면 버튼을 숨김</li>
+</ul>
+<h3>🐞 3) 확인하며 고친 점</h3>
+<ul>
+<li>처음 연 화면이 서비스 워커 설치 전이라 오프라인에서 열리지 않음 → 설치할 때 첫 화면을 미리 저장</li>
+<li>안내 창 글자가 가운데 정렬돼 단계 목록이 읽기 어려움 → 목록은 왼쪽 정렬</li>
+<li>휴대폰 HUD에 버튼이 늘어 비좁음 → 좁은 화면에선 📲 아이콘만 표시</li>
+</ul>
+<h3>🧪 4) 테스트</h3>
+<ul>
+<li>단위 17개: 기기 · 브라우저 판별 13종(아이패드가 맥처럼 보이는 경우 포함), 앱 안 브라우저 → 기본 브라우저 주소, 매니페스트 설치 조건, 서비스 워커 규칙</li>
+<li>화면 테스트 3개: 로그인 화면 안내, HUD 버튼 · 매니페스트 · 아이콘, 앱으로 열면 버튼 숨김</li>
+<li>배포 빌드를 실제 서버로 띄워 크롬의 “설치 가능” 검사 오류 0개, 서비스 워커 등록 확인</li>
+</ul>
+<figure><img loading="lazy" src="assets/img/aioffice-install-ios-20261206.jpg" alt="아이폰 설치 안내"><figcaption>아이폰 사파리 설치 안내</figcaption></figure>
+<figure><img loading="lazy" src="assets/img/aioffice-install-kakao-20261206.jpg" alt="카카오톡 안 브라우저 안내"><figcaption>카카오톡 안 브라우저: 기본 브라우저로 열기</figcaption></figure>
 </details>
 </template>
 
