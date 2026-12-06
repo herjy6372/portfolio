@@ -510,7 +510,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <div class="pf-type">Web App · PWA · Firebase</div>
             <h3>언제 와요? <span>Family Board</span></h3>
             <p class="desc">“엄마 언제 와요?”에 거실 태블릿 하나로 답하는 가족 상태 보드. 가족마다 지금 어디 있는지·언제 오는지·오늘 일정을 한 화면에 보여 주고, 휴대폰에서 버튼 한 번으로 상태를 바꾸면 모든 기기에 바로 반영됩니다. 구글 로그인한 가족 계정만 보드를 볼 수 있도록 Firestore 보안 규칙을 설계하고 에뮬레이터로 검증했습니다.</p>
-            <ul class="pf-highlights"><li>가족 보드 하나 = Firestore 문서 하나. 바뀐 항목만 <code>members.엄마.status</code> 같은 경로로 보내 두 사람이 동시에 바꿔도 덮어쓰지 않음</li><li>“오후 6시 21분에 와요” 도착 진행 막대, 지난 시간 안내, 오늘 일정·루틴·픽업 담당·D-day·가족 메시지</li><li>거실 보드 모드: 전체 화면, 화면 꺼짐 방지(Wake Lock), 밤 9시~아침 7시 자동 어둡게, 홈 화면 앱(PWA)</li><li>구글 로그인 + 보안 규칙: 가족 계정만 읽기·쓰기, 가족 코드로는 자기 계정만 추가, 내보낸 계정은 다시 못 들어옴, 목록 조회는 내 보드만</li><li>1.3.0: 기기별 ‘홈 화면에 추가’ 안내 · 앱 설치 버튼, 상태가 바뀌면 등교 · 하교 · 출퇴근 · 장보기 이동 장면 애니메이션</li><li>1.4.0: 외할머니 · 외할아버지 · 고모부와 ‘기타’(호칭 직접 쓰기), ‘이 기기는 누가 써요?’에서 고르면 가족에도 더해짐</li><li>규칙 테스트 39개 + Playwright 화면 테스트 36개(Firebase 에뮬레이터, 두 기기 동시 로그인)</li><li>main에 올리면 GitHub Actions가 Firebase Hosting에 자동 배포 (Hosting 권한만 가진 배포 전용 계정)</li></ul>
+            <ul class="pf-highlights"><li>가족 보드 하나 = Firestore 문서 하나. 바뀐 항목만 <code>members.엄마.status</code> 같은 경로로 보내 두 사람이 동시에 바꿔도 덮어쓰지 않음</li><li>“오후 6시 21분에 와요” 도착 진행 막대, 지난 시간 안내, 오늘 일정·루틴·픽업 담당·D-day·가족 메시지</li><li>거실 보드 모드: 전체 화면, 화면 꺼짐 방지(Wake Lock), 밤 9시~아침 7시 자동 어둡게, 홈 화면 앱(PWA)</li><li>구글 로그인 + 보안 규칙: 가족 계정만 읽기·쓰기, 가족 코드로는 자기 계정만 추가, 내보낸 계정은 다시 못 들어옴, 목록 조회는 내 보드만</li><li>1.3.0: 기기별 ‘홈 화면에 추가’ 안내 · 앱 설치 버튼, 상태가 바뀌면 등교 · 하교 · 출퇴근 · 장보기 이동 장면 애니메이션</li><li>1.4.0: 외할머니 · 외할아버지 · 고모부와 ‘기타’(호칭 직접 쓰기), ‘이 기기는 누가 써요?’에서 고르면 가족에도 더해짐</li><li>1.5.0: 공유하기 두 가지 — 가족 초대(웹사이트 + 가족 코드 + 받은 사람이 할 일) · 웹사이트만 알려 주기</li><li>규칙 테스트 39개 + Playwright 화면 테스트 40개(Firebase 에뮬레이터, 두 기기 동시 로그인)</li><li>main에 올리면 GitHub Actions가 Firebase Hosting에 자동 배포 (Hosting 권한만 가진 배포 전용 계정)</li></ul>
             <div class="pf-stack"><span>Vanilla JS</span><span>ES Modules</span><span>PWA</span><span>Firestore</span><span>Firebase Auth</span><span>Security Rules</span><span>Firebase Hosting</span><span>Playwright</span></div>
             <div class="pf-status" data-status-key="family-board" aria-label="출시 상태"></div>
             <div class="pf-links">
@@ -563,6 +563,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
 <li><strong>달력</strong>: 가족 일정과 날마다 픽업 담당, D-day, 아이 루틴 체크, 가족 메시지.</li>
 <li><strong>거실 보드 모드</strong>: 전체 화면, 화면 꺼짐 방지, 밤에는 자동으로 어둡게. 홈 화면에 앱처럼 설치.</li>
 <li><strong>가족 코드 · 링크 초대</strong>: 8자리 코드나 링크로 다른 기기를 같은 보드에 연결.</li>
+<li><strong>공유하기 두 가지</strong>: 👨‍👩‍👧 <strong>가족 초대</strong>는 초대 링크와 가족 코드, 받은 사람이 할 일(링크 누르고 로그인 / 안 열리면 주소에서 코드 넣기)을 한 글로 보내고, 🌐 <strong>웹사이트만 알려 주기</strong>는 가족 코드 없이 앱 주소만 보냅니다. 휴대폰은 카카오톡 · 문자 공유 창, PC는 복사.</li>
 <li><strong>로그인 계정 관리</strong>: 이 보드를 함께 쓰는 구글 계정 목록, 잃어버린 기기 계정 <strong>내보내기</strong>와 다시 허용.</li>
 <li><strong>홈 화면에 추가</strong>: 지금 쓰는 기기(아이폰 · 아이패드 · 갤럭시 · PC 크롬/엣지 · 맥 사파리 · 카카오톡 안 브라우저)에 맞춘 안내 창과 ‘앱으로 설치’ 버튼. 앱을 열고 로그인하면 내 가족 보드가 바로 열립니다.</li>
 <li><strong>가족 호칭</strong>: 엄마 · 아빠 · 할머니 · 할아버지 · 외할머니 · 외할아버지 · 삼촌 · 이모 · 고모 · 고모부 · 아이들 중에서 고르고, 그 밖의 호칭(큰이모 · 사촌 형 …)은 ‘✏️ 기타’로 직접 씁니다. ‘이 기기는 누가 써요?’에서 할아버지 · 외할머니 등을 고르면 가족에도 함께 더해집니다.</li>
@@ -639,6 +640,7 @@ Cloud Firestore
 <table>
 <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>상태</th></tr></thead>
 <tbody>
+<tr><td>1.5.0</td><td>2026.12.06</td><td>공유하기 두 가지: 가족 초대(웹사이트 + 가족 코드) · 웹사이트만 알려 주기, 보드 만든 직후 창 · 설정 · 로그인 전 첫 화면</td><td>배포</td></tr>
 <tr><td>1.4.0</td><td>2026.12.06</td><td>가족 호칭 더하기: 외할머니 · 외할아버지 · 고모부 · 기타(직접 쓰기), ‘이 기기는 누가 써요?’에 할아버지 · 할머니 · 삼촌 · 외할아버지 · 외할머니 · 기타 (첫 자동 배포)</td><td>배포</td></tr>
 <tr><td>1.3.0</td><td>2026.12.06</td><td>홈 화면에 추가 안내(기기별) · 앱 설치 버튼, 로그인하면 내 가족 보드 바로 열기, 움직이는 그림(상태 장면 · 등교 · 출퇴근 · 장보기 이동 장면)</td><td>배포</td></tr>
 <tr><td>1.2.1</td><td>2026.12.05</td><td>로그인 실패 이유 표시, 탭 막대 남던 문제 수정, 예시 보드 삭제, 화면에서 실제 이름 빼기, main 자동 배포(GitHub Actions, 12.06 키 등록 후 동작)</td><td>배포</td></tr>
@@ -647,6 +649,23 @@ Cloud Firestore
 <tr><td>1.0.0</td><td>2026.12.05</td><td>가족 보드 · 상태 · 달력 · 거실 보드 모드, Firestore 실시간 동기화</td><td>배포</td></tr>
 </tbody>
 </table>
+<details class="md-fold"><summary>📤 1.5.0: 공유하기 두 가지 (2026.12.06) <span>펼쳐 보기</span></summary>
+<h3>🎯 1) 요청</h3>
+<ul>
+<li>“가족 코드로 받는데 웹사이트에 잘 들어올 수 있도록 공유하기 기능을 만들었으면. 하나는 웹 주소만, 다른 하나는 웹 주소와 가족 코드를 함께”</li>
+</ul>
+<h3>✅ 2) 구현</h3>
+<ul>
+<li><strong>가족 초대</strong>: 초대 링크(<code>?family=코드</code>)와 가족 코드에 더해, 받은 사람이 할 일을 ① 링크 누르고 구글 로그인 ② 안 열리면 주소에서 ‘가족 코드로 들어가기’ 순서로 적어 어르신도 따라 할 수 있게 함</li>
+<li><strong>웹사이트만</strong>: 가족 코드 없는 앱 주소만 보내 친구 · 다른 집이 자기 보드를 새로 만들게 함. 로그인 전 첫 화면에서도 보낼 수 있음</li>
+<li>Web Share API가 있으면 카카오톡 · 문자 공유 창, 없으면 클립보드 복사로 같은 버튼 하나가 동작</li>
+</ul>
+<h3>🧪 3) 테스트 · 배포</h3>
+<ul>
+<li>로그인 전 공유 주소에 코드가 없는지, 공유 두 가지가 나오는지, 초대 글에 코드와 초대 링크가 들어가는지, 웹사이트만 복사하면 코드가 없는지를 Playwright에 추가 (40개 통과)</li>
+<li>main에 합치자 GitHub Actions로 자동 배포</li>
+</ul>
+</details>
 <details class="md-fold"><summary>👵 1.4.0: 가족 호칭 더하기 (2026.12.06) <span>펼쳐 보기</span></summary>
 <h3>🎯 1) 요청</h3>
 <ul>
