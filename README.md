@@ -30,7 +30,7 @@ AI 도구(Claude, Gemini, ChatGPT Codex)를 활용해 기획부터 설계, 구�
 | `beta` | 🔵 베타 | 비공개 테스트 중, 곧 출시 |
 | `private` | 🔴 비공개 베타 | 내부에서 만드는 중, 아직 출시 전 |
 
-앱은 `android`, `ios` 두 개, 웹 프로젝트는 `web` 하나를 씁니다. 예를 들어 나의 할 일이 Play 스토어에 정식 출시되면 `"mytodo": { "android": "released", "ios": "private" }`로 한 단어만 바꿔 `main`에 반영하면, 1~2분 뒤 포트폴리오와 블로그에 함께 보입니다. 파일을 읽지 못하면 카드에 원래 있던 상태 글자가 그대로 보입니다.
+플랫폼은 `android`, `ios`, `mobile`(Android · iOS · iPadOS를 배지 하나로), `web` 중에서 고르며, 적은 순서대로 배지가 나옵니다. 예를 들어 나의 할 일이 Play 스토어에 정식 출시되면 `"mytodo": { "android": "released", "ios": "private" }`로 한 단어만 바꿔 `main`에 반영하면, 1~2분 뒤 포트폴리오와 블로그에 함께 보입니다. 파일을 읽지 못하면 카드에 원래 있던 상태 글자가 그대로 보입니다.
 
 ## 구조
 
