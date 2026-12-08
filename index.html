@@ -2975,7 +2975,7 @@ pubspec.yaml                           # [변경] 버전 1.6.7+22</code></pre>
 <p><strong>개발 기간:</strong> 2026.08 ~ 진행중 (개인 프로젝트, 1인 개발)
 <strong>배포 링크:</strong> Google Play Store 비공개 테스트 중<br />
 <strong>저장소:</strong> <a href="https://github.com/herjy6372/myrecipe" target="_blank" rel="noopener noreferrer">github.com/herjy6372/myrecipe ↗</a>
-<strong>앱 버전:</strong> 1.0.1 (2)</p>
+<strong>앱 버전:</strong> 1.0.2 (3)</p>
 </blockquote>
 <hr />
 <h2>💡 1. 프로젝트 소개</h2>
@@ -3169,6 +3169,11 @@ pubspec.yaml                           # [변경] 버전 1.6.7+22</code></pre>
 <li>release 빌드 debug 서명 자동 폴백 제거(빌드 실패로 전환)</li>
 <li>로그인 취소 버그, 로그아웃 후 Firestore 캐시 잔존, 프로필 사진 손상 시 크래시, 즐겨찾기 무한 로딩, 카테고리/지역 로딩 실패 시 복구 불가 등 안정성 버그 수정</li>
 <li>번역 캐시 키 안정성 개선(자체 FNV-1a 해시), 미사용 이메일 로그인 코드 제거</li>
+</ul>
+<h3>v1.0.2 — Play 배포 빌드 Google 로그인 설정 (2026.11.22)</h3>
+<ul>
+<li>Play 앱 서명 키의 SHA-1을 Firebase에 등록하고 그 값이 반영된 <code>google-services.json</code>으로 교체 (Play에서 받은 앱에서도 Google 로그인이 되도록)</li>
+<li>버전 1.0.2 (빌드 3)</li>
 </ul>
 </details></template>
 
