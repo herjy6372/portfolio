@@ -1944,7 +1944,7 @@ Platform
 <p><strong>개발 기간:</strong> 2026.06 ~ 진행중 (개인 프로젝트, 1인 개발)<br />
 <strong>플랫폼:</strong> Android (Google Play Store 비공개 테스트) / iOS<br />
 <strong>패키지명:</strong> com.terablack.churchpraise<br />
-<strong>현재 버전:</strong> 1.6.7 (빌드 22) — 테스터에게 출시된 최신 버전은 1.6.5 (빌드 20)<br />
+<strong>현재 버전:</strong> 1.6.8 (빌드 23) — 2026년 12월 9일 테스터에게 출시<br />
 <strong>스토어 카테고리:</strong> 도서/참고자료 (2026.11 음악/오디오에서 변경)<br />
 <strong>테스터 모집:</strong> 김천침례교회 홈페이지 신청 페이지 (13번 참고)<br />
 <strong>저장소:</strong> <a href="https://github.com/herjy6372/churchpraise-app" target="_blank" rel="noopener noreferrer">github.com/herjy6372/churchpraise-app ↗</a></p>
@@ -1968,8 +1968,9 @@ Platform
 <table>
 <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>상태</th><th>자세히</th></tr></thead>
 <tbody>
-<tr><td>1.6.7 (빌드 22)</td><td>2026.12.06</td><td>홈 화면 제목 옆에 시즌 인사 배지 추가 (성탄 애니메이션, 연말·새해 불꽃놀이, 누르면 말씀 표시)</td><td>빌드 완료</td><td>21번</td></tr>
-<tr><td>1.6.6 (빌드 21)</td><td>2026.12.06</td><td>서버 복원 데이터 검증, 큰 파일 복사를 백그라운드로, 내 악보 확장자 검사, 로그아웃 확실히</td><td>검토 제출</td><td>20번</td></tr>
+<tr><td>1.6.8 (빌드 23)</td><td>2026.12.09</td><td>필기가 다음 곡 필기를 덮어쓰던 문제, 휴대폰 필기 도구 줄 잘림, 악보 형광펜, 손상된 데이터로 시작 실패, 서버 백업·복원 오프라인 처리 수정</td><td>출시</td><td>22번</td></tr>
+<tr><td>1.6.7 (빌드 22)</td><td>2026.12.06</td><td>홈 화면 제목 옆에 시즌 인사 배지 추가 (성탄 애니메이션, 연말·새해 불꽃놀이, 누르면 말씀 표시)</td><td>출시</td><td>21번</td></tr>
+<tr><td>1.6.6 (빌드 21)</td><td>2026.12.06</td><td>서버 복원 데이터 검증, 큰 파일 복사를 백그라운드로, 내 악보 확장자 검사, 로그아웃 확실히</td><td>출시</td><td>20번</td></tr>
 <tr><td>1.6.5 (빌드 20)</td><td>2026.12.02</td><td>크리스마스 앱 아이콘, 설정에 출처·제작 안내 추가</td><td>출시</td><td>19번</td></tr>
 <tr><td>1.6.4 (빌드 19)</td><td>2026.11.29</td><td>설정에 계정 삭제 기능 추가, Android 빌드 도구 업데이트</td><td>출시</td><td>18번</td></tr>
 <tr><td>1.6.3 (빌드 18)</td><td>2026.11.29</td><td>Firebase 라이브러리 메이저 업데이트, 로그인 취소 시 오류 문구 숨김, 용량 304MB로 축소·악보 메모리 절감, 보안 강화, 악보 넘기기 오류 수정, 성경 형광펜 수정</td><td>출시</td><td>16·17번</td></tr>
@@ -2832,8 +2833,35 @@ test/seasonal_greeting_test.dart       # [신규] 배지 테스트
 pubspec.yaml                           # [변경] 버전 1.6.7+22</code></pre>
 <h3>🚀 4) 빌드 (2026.12.06)</h3>
 <ul>
-<li>버전 <code>1.6.7+22</code>로 <strong>난독화한</strong> 릴리스 App Bundle(303.4MB)을 빌드, 업로드 키 서명 확인 — Play Console 업로드 전 (검토 중인 1.6.6을 대신해 제출 예정, 1.6.6 수정 사항 포함)</li>
+<li>버전 <code>1.6.7+22</code>로 <strong>난독화한</strong> 릴리스 App Bundle(303.4MB)을 빌드, 업로드 키 서명 확인 — Play Console 비공개 테스트에 제출해 테스터에게 출시 (1.6.6 수정 사항 포함)</li>
 <li>작업 과정 글: <a href="https://herjy6372.github.io/blog/ko/posts/seasonal-greeting-badge/" target="_blank" rel="noopener noreferrer">이미지 없이 그린 성탄 인사 배지 — CustomPainter와 좁은 화면 대응 ↗</a></li>
+</ul>
+</details>
+<details class="md-fold"><summary>🔧 22. v1.6.8 업데이트 (빌드 23) — 필기 보호와 오류 수정 <span>펼쳐 보기</span></summary>
+<h3>🔍 1) 점검 결과</h3>
+<ul>
+<li>전체 코드를 다시 점검하고, 의심되는 문제는 임시 테스트로 재현해 확인
+<ul>
+<li><strong>필기가 다른 곡을 덮어씀</strong>: A곡에 필기하고 저장하지 않은 채 넘긴 뒤, B곡을 불러오기 전에 또 넘기거나 닫으면 A의 필기가 B에 저장되고 B의 원래 필기가 사라짐</li>
+<li><strong>필기 도구 줄이 잘림</strong>: 폭 412dp에서는 전체 지우기·저장, 360dp에서는 다시 실행 버튼까지 화면 밖으로 나감</li>
+<li><strong>악보 형광펜이 펜처럼 그려짐</strong>: 획을 그리는 동안 형광펜 표시가 사라짐</li>
+<li><strong>손상된 데이터로 시작 실패</strong>: 즐겨찾기·콘티·태그 데이터를 읽지 못하면 시작 단계에서 오류</li>
+<li><strong>서버 백업·복원</strong>: 오프라인 백업이 끝나지 않음, 서버에 백업이 없어도 '복원 완료' 표시, 복원 실패 후 잘못된 값이 화면에 남음</li>
+</ul></li>
+<li>보안: 패키지 92개에 알려진 취약점 없음(OSV), 비로그인 Firestore 접근 403, 커밋 기록에 서명 키·비밀번호 없음</li>
+</ul>
+<h3>✅ 2) 해결</h3>
+<ul>
+<li><strong>필기</strong>: 곡을 바꾸는 순간 이전 곡의 필기를 저장하고 화면의 필기 목록을 비움. 저장할 내용은 저장을 부른 순간에 확정</li>
+<li><strong>도구 줄</strong>: 폭 540dp 미만에서는 색상을 둘째 줄로 내리고, 위쪽 막대는 버튼을 좁히고 곡 순서를 제목 앞에 표시 (320~800dp에서 테스트)</li>
+<li><strong>형광펜</strong>: 획을 새로 만들지 않고 점만 더해 형광펜 표시를 유지, 긴 획에서 점 목록을 매번 복사하던 것도 없앰</li>
+<li><strong>손상된 데이터</strong>: 읽을 수 있는 항목만 살리고 원본은 <code>&lt;키&gt;_corrupt</code>에 보관, 태그는 기본 박자 태그를 다시 채움</li>
+<li><strong>서버</strong>: 백업과 계정 삭제의 문서 쓰기를 트랜잭션으로 바꿔, 오프라인이면 최대 약 20초 안에 연결 안내. 복원은 서버의 최신 백업만 읽고, 백업이 없으면 그대로 안내</li>
+<li>테스트 11개 추가 — 전체 60개 통과. Android 에뮬레이터에서 필기 후 빠르게 넘기기와 도구 줄을 확인</li>
+</ul>
+<h3>🚀 3) 빌드 (2026.12.09)</h3>
+<ul>
+<li>버전 <code>1.6.8+23</code>으로 <strong>난독화한</strong> 릴리스 App Bundle(303.5MB)을 빌드, 업로드 키 서명 확인 — Play Console 비공개 테스트 트랙에 제출, 승인되어 테스터에게 <strong>출시 완료</strong> (2026.12.09)</li>
 </ul>
 </details>
 <p>1.6.0 ~ 1.6.7 정리 글: <a href="https://herjy6372.github.io/blog/ko/posts/bible-praise-updates-1-6/" target="_blank" rel="noopener noreferrer">성경&amp;찬양 1.6.0 ~ 1.6.7 업데이트 정리 ↗</a></p>
