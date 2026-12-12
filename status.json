@@ -1,6 +1,6 @@
 {
   "_사용법": "상태를 바꾸려면 projects 아래 값만 고치세요. released = 출시됨(초록), beta = 베타(파랑), private = 비공개 베타(빨강). 플랫폼은 android, ios, mobile(Android · iOS · iPadOS를 배지 하나로), web 중에서 고르고, 적은 순서대로 배지가 나옵니다. main에 반영되면 1~2분 뒤 포트폴리오와 블로그에 함께 보입니다.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "statuses": {
     "released": {
       "ko": "출시됨",
