@@ -402,7 +402,7 @@ button.pf-process-toggle{background:none;border:0;padding:0;font-family:inherit}
             <div class="pf-type">Church Website</div>
             <h3>교회 홈페이지</h3>
             <p class="desc">예배 안내, 교회 소개·연혁, 새가족 안내, 교인 전용 로그인, 성경&amp;찬양 앱 비공개 테스트 신청을 갖춘 교회 홈페이지. HTML/CSS/JS로 직접 기획부터 배포까지 구축했습니다.</p>
-            <ul class="pf-highlights"><li>서버 없이 GitHub Pages 정적 사이트에 Firebase 회원제(가입·승인·등급) 결합</li><li>1,225장 사진을 리사이즈·연도별 폴더로 정리해 저장소 용량 관리</li><li>무료 요금제 안에서 기능 범위를 정하고 개인정보 보호를 우선한 공개 범위 운영</li></ul>
+            <ul class="pf-highlights"><li>서버 없이 GitHub Pages 정적 사이트에 Firebase 회원제(가입·승인·등급) 결합</li><li>2,036장 사진을 리사이즈·연도별 폴더로 정리해 저장소 용량 관리</li><li>무료 요금제 안에서 기능 범위를 정하고 개인정보 보호를 우선한 공개 범위 운영</li></ul>
             <div class="pf-stack"><span>HTML5</span><span>Firebase</span><span>GitHub Pages</span></div>
             <div class="pf-status" data-status-key="church-website" aria-label="출시 상태"></div>
             <div class="pf-process-toggle" data-src="mdSrc3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>작업과정 보기</div>
@@ -3021,7 +3021,7 @@ pubspec.yaml                           # [변경] 버전 1.6.7+22</code></pre>
 <li><strong>앱 비공개 테스트 신청 페이지</strong>: 메인 배너를 누르면 새 창으로 열리는 성경&amp;찬양 앱(Android) 테스터 모집 페이지 — Google 계정·이름·휴대폰 번호와 개인정보 동의로 신청</li>
 <li><strong>소개 페이지</strong>: 교회 소개, 층별 안내(1층 소예배당/2층 탁구장/3층 대예배당)</li>
 <li><strong>연혁 페이지</strong>: 창립부터의 타임라인</li>
-<li><strong>앨범 페이지</strong>: 연도별 탭(1950~2025년대) + 이벤트별 하위 갤러리, 썸네일 그리드와 라이트박스(prev/next), 약 1,225장의 사진 관리</li>
+<li><strong>앨범 페이지</strong>: 연도별 탭(1950~2025년대) + 이벤트별 하위 갤러리, 썸네일 그리드와 라이트박스(prev/next), 2,036장의 사진 관리</li>
 <li><strong>교인 전용 마이페이지</strong>: 아이디/이메일 + 생년월일·성별·휴대폰 기반 회원가입(휴대폰 중복 검사), 프로필 수정, 탈퇴</li>
 <li><strong>관리자 페이지</strong>: 회원 승인, 등급(목사/집사/청년) 부여, 공지 관리, 자동승인 토글, 앱 테스트 신청 목록(대기 이메일 복사·등록 완료·삭제)</li>
 </ul>
@@ -3047,7 +3047,7 @@ pubspec.yaml                           # [변경] 버전 1.6.7+22</code></pre>
 <hr />
 <h2>🔥 5. 기술적 특징</h2>
 <ul>
-<li><strong>대용량 이미지 자산 관리:</strong> 1,225장이 넘는 앨범 사진을 저장소 용량 문제 없이 서비스하기 위해, 업로드 전 <code>sips</code>로 웹 최적화 리사이즈(~1600px) 후 연도·이벤트별 폴더 구조로 정리</li>
+<li><strong>대용량 이미지 자산 관리:</strong> 2,036장의 앨범 사진을 저장소 용량 문제 없이 서비스하기 위해, 업로드 전 <code>sips</code>로 웹 최적화 리사이즈(~1600px) 후 연도·이벤트별 폴더 구조로 정리</li>
 <li><strong>Storage 없이 회원 사진/첨부 기능 최소화:</strong> 게시판(공지/전도회) 기능은 이미지 첨부를 위해 Firebase Storage(Blaze 요금제)가 필요해, 무료 티어를 유지하기 위해 해당 기능은 제외하는 방향으로 정리</li>
 <li><strong>영상 임베드 대비:</strong> 메인 페이지에 유튜브 임베드 placeholder를 마련해, 링크가 준비되면 iframe만 교체하면 되도록 설계 (Firebase Storage/GitHub 파일 용량 제한 대신 YouTube 사용을 권장)</li>
 </ul>
